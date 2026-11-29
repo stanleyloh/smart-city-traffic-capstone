@@ -221,3 +221,43 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ========================================
+# Capstone-specific exclusions
+# ========================================
+
+# Raw and processed datasets
+/data/raw/*
+/data/processed/*
+
+# Preserve empty data directories
+!/data/raw/.gitkeep
+!/data/processed/.gitkeep
+
+# Local SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Generated logs
+*.log
+
+# Required capstone sample log
+!/part2_python/pipeline.log
+
+# Local MLflow working files
+mlruns/
+mlartifacts/
+
+# Operating system files
+.DS_Store
+Thumbs.db
