@@ -239,6 +239,20 @@ __marimo__/
 *.sqlite
 *.sqlite3
 
+# SQLite temporary and transaction files
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+
+# DB Browser for SQLite project files
+*.sqbpro
+
 # Virtual environments
 .venv/
 venv/
