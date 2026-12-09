@@ -6,17 +6,19 @@ Part 2 - Python Data Analytics
 Module: pipeline.py
 Purpose: Reproducible traffic data processing pipeline.
 
-Milestone 5:
+Milestone 6:
     1. Raw dataset loading
     2. Schema validation
     3. Initial data quality assessment
     4. Source data cleaning
     5. Hourly consolidation
-    6. Missing-value assessment
+    6. Missing value assessment
     7. Temperature imputation
     8. Imputation validation
     9. Final dataset validation
-    10. Processed data export
+    10. Processed dataset export
+    11. Feature engineering
+    12. Engineered dataset export
 """
 
 import argparse
@@ -48,6 +50,11 @@ from .missing_value_treatment import (
 from .data_validation import (
     validate_final_dataset,
     export_processed_data,
+)
+
+from .feature_engineering import (
+    engineer_features,
+    export_feature_data,
 )
 
 
@@ -362,12 +369,22 @@ def run_pipeline(
         final_dataframe
     )
 
+    # Stage 11: Engineer analytical features
+    feature_dataframe = engineer_features(
+        final_dataframe
+    )
+
+    # Stage 12: Export engineered dataset
+    export_feature_data(
+        feature_dataframe
+    )
+
     logger.info("=" * 60)
     logger.info("TRAFFIC DATA PIPELINE COMPLETED SUCCESSFULLY")
-    logger.info("Milestone 5: Final hourly dataset generated")
+    logger.info("Milestone 6: Feature engineering completed")
     logger.info("=" * 60)
 
-    return final_dataframe
+    return feature_dataframe
 
 # ============================================================
 # Application entry point
