@@ -6,12 +6,17 @@ Part 2 - Python Data Analytics
 Module: pipeline.py
 Purpose: Reproducible traffic data processing pipeline.
 
-Milestone 4:
+Milestone 5:
     1. Raw dataset loading
     2. Schema validation
     3. Initial data quality assessment
     4. Source data cleaning
     5. Hourly consolidation
+    6. Missing-value assessment
+    7. Temperature imputation
+    8. Imputation validation
+    9. Final dataset validation
+    10. Processed data export
 """
 
 import argparse
@@ -32,6 +37,17 @@ from .logging_config import configure_logging
 from .data_cleaning import (
     clean_source_data,
     consolidate_hourly,
+)
+
+from .missing_value_treatment import (
+    assess_missing_values,
+    impute_temperature,
+    validate_imputation,
+)
+
+from .data_validation import (
+    validate_final_dataset,
+    export_processed_data,
 )
 
 
@@ -297,7 +313,7 @@ def run_pipeline(
     file_path: str | Path = RAW_DATA_FILE,
 ) -> pd.DataFrame:
     """
-    Execute the current pipeline stages in sequence.
+    Execute the reproducible traffic data pipeline.
     """
 
     logger.info("=" * 60)
@@ -321,13 +337,37 @@ def run_pipeline(
         cleaned_dataframe
     )
 
+    # Stage 6: Assess missing values
+    assess_missing_values(
+        hourly_dataframe
+    )
+
+    # Stage 7: Impute documented missing temperatures
+    final_dataframe = impute_temperature(
+        hourly_dataframe
+    )
+
+    # Stage 8: Validate temperature imputation
+    validate_imputation(
+        final_dataframe
+    )
+
+    # Stage 9: Validate the final hourly dataset
+    validate_final_dataset(
+        final_dataframe
+    )
+
+    # Stage 10: Export validated dataset
+    export_processed_data(
+        final_dataframe
+    )
+
     logger.info("=" * 60)
     logger.info("TRAFFIC DATA PIPELINE COMPLETED SUCCESSFULLY")
-    logger.info("Milestone 4: Data cleaning and hourly consolidation")
+    logger.info("Milestone 5: Final hourly dataset generated")
     logger.info("=" * 60)
 
-    return hourly_dataframe
-
+    return final_dataframe
 
 # ============================================================
 # Application entry point
