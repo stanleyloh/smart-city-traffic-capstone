@@ -6,10 +6,12 @@ Part 2 - Python Data Analytics
 Module: pipeline.py
 Purpose: Reproducible traffic data processing pipeline.
 
-Milestone 3:
+Milestone 4:
     1. Raw dataset loading
     2. Schema validation
     3. Initial data quality assessment
+    4. Source data cleaning
+    5. Hourly consolidation
 """
 
 import argparse
@@ -26,6 +28,11 @@ from .config import (
 )
 
 from .logging_config import configure_logging
+
+from .data_cleaning import (
+    clean_source_data,
+    consolidate_hourly,
+)
 
 
 logger = logging.getLogger(__name__)
@@ -297,18 +304,29 @@ def run_pipeline(
     logger.info("TRAFFIC DATA PIPELINE STARTED")
     logger.info("=" * 60)
 
+    # Stage 1: Load source data
     dataframe = load_raw_data(file_path)
 
+    # Stage 2: Validate source schema
     validate_schema(dataframe)
 
+    # Stage 3: Assess raw data
     assess_raw_data(dataframe)
+
+    # Stage 4: Clean source data
+    cleaned_dataframe = clean_source_data(dataframe)
+
+    # Stage 5: Consolidate hourly observations
+    hourly_dataframe = consolidate_hourly(
+        cleaned_dataframe
+    )
 
     logger.info("=" * 60)
     logger.info("TRAFFIC DATA PIPELINE COMPLETED SUCCESSFULLY")
-    logger.info("Milestone 3: Data loading and validation")
+    logger.info("Milestone 4: Data cleaning and hourly consolidation")
     logger.info("=" * 60)
 
-    return dataframe
+    return hourly_dataframe
 
 
 # ============================================================
