@@ -6,7 +6,7 @@ Part 2 - Python Data Analytics
 Module: pipeline.py
 Purpose: Reproducible traffic data processing pipeline.
 
-Milestone 6:
+Milestone 7:
     1. Raw dataset loading
     2. Schema validation
     3. Initial data quality assessment
@@ -19,6 +19,7 @@ Milestone 6:
     10. Processed dataset export
     11. Feature engineering
     12. Engineered dataset export
+    13. Automated visualisation generation
 """
 
 import argparse
@@ -57,6 +58,7 @@ from .feature_engineering import (
     export_feature_data,
 )
 
+from .visualisations import generate_visualisations
 
 logger = logging.getLogger(__name__)
 
@@ -379,9 +381,19 @@ def run_pipeline(
         feature_dataframe
     )
 
+    # Stage 13: Generate analytical visualisations
+    generated_figures = generate_visualisations(
+        feature_dataframe
+    )
+
+    logger.info(
+        "Generated %s analytical figures.",
+        len(generated_figures),
+    )
+
     logger.info("=" * 60)
     logger.info("TRAFFIC DATA PIPELINE COMPLETED SUCCESSFULLY")
-    logger.info("Milestone 6: Feature engineering completed")
+    logger.info("Milestone 7: Visualisation generation completed")
     logger.info("=" * 60)
 
     return feature_dataframe
