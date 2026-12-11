@@ -1,0 +1,17 @@
+Column_Name,Total_Rows,Exact_Matches,Numeric_Tolerance_Matches,Order_Only_Matches,Null_Mismatches,Value_Mismatches,Uncompared_Rows,Total_Accepted_Matches,Validation_Status
+date_time,40575,40575,0,0,0,0,0,40575,PASS
+traffic_volume,40575,40575,0,0,0,0,0,40575,PASS
+holiday_corrected,40575,40575,0,0,0,0,0,40575,PASS
+is_holiday,40575,40575,0,0,0,0,0,40575,PASS
+temp,40575,40491,84,0,0,0,0,40575,PASS
+temp_celsius,40575,40575,0,0,0,0,0,40575,PASS
+rain_1h,40575,40494,81,0,0,0,0,40575,PASS
+snow_1h,40575,40575,0,0,0,0,0,40575,PASS
+clouds_all,40575,40575,0,0,0,0,0,40575,PASS
+weather_main,40575,40575,0,0,0,0,0,40575,PASS
+weather_description,40575,40575,0,0,0,0,0,40575,PASS
+traffic_volume_anomaly,40575,40575,0,0,0,0,0,40575,PASS
+weather_data_anomaly,40575,40575,0,0,0,0,0,40575,PASS
+source_record_count,40575,40575,0,0,0,0,0,40575,PASS
+eligible_weather_record_count,40575,40575,0,0,0,0,0,40575,PASS
+temp_imputed,40575,40575,0,0,0,0,0,40575,PASS
