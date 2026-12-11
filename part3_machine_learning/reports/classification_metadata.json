@@ -1,0 +1,250 @@
+{
+    "random_state": 42,
+    "predictor_count": 31,
+    "feature_columns": [
+        "hour",
+        "day_of_week",
+        "month",
+        "is_weekend",
+        "is_holiday",
+        "hour_sin",
+        "hour_cos",
+        "day_of_week_sin",
+        "day_of_week_cos",
+        "month_sin",
+        "month_cos",
+        "temp_celsius",
+        "rain_1h",
+        "snow_1h",
+        "clouds_all",
+        "weather_clear",
+        "weather_clouds",
+        "weather_rain",
+        "weather_drizzle",
+        "weather_mist",
+        "weather_fog",
+        "weather_haze",
+        "weather_smoke",
+        "weather_snow",
+        "weather_thunderstorm",
+        "weather_squall",
+        "weather_missing",
+        "has_rainfall",
+        "has_snowfall",
+        "adverse_weather",
+        "low_visibility_weather"
+    ],
+    "test_used_for_model_selection": false,
+    "classification_threshold_selection": "Default estimator decision rules",
+    "accident_risk_definition": "High or Severe congestion combined with adverse weather or low visibility.",
+    "accident_risk_limitation": "Rule-derived proxy target only. No observed accident outcomes are available. Weather predictors overlap with the proxy definition. Results do not establish actual accident prediction performance.",
+    "tasks": {
+        "congestion": {
+            "target": "congestion_target",
+            "class_labels": [
+                0,
+                1,
+                2,
+                3
+            ],
+            "class_names": [
+                "Low",
+                "Moderate",
+                "High",
+                "Severe"
+            ],
+            "class_weight": null,
+            "selection_metric": "F1_Macro",
+            "best_model": "Random Forest",
+            "training_observations": 28402,
+            "validation_observations": 6086,
+            "test_observations": 6087,
+            "validation_scores": {
+                "Dummy Classifier": 0.09529192711796781,
+                "Logistic Regression": 0.7567296842387855,
+                "Random Forest": 0.8846528853255831
+            },
+            "test_metrics": {
+                "Task": "congestion",
+                "Model": "Random Forest",
+                "Dataset": "Testing",
+                "Observations": 6087,
+                "Accuracy": 0.8909150648923936,
+                "Balanced_Accuracy": 0.8928638698656268,
+                "Precision_Macro": 0.8918026931138726,
+                "Recall_Macro": 0.8928638698656268,
+                "F1_Macro": 0.8920667816920386,
+                "F1_Weighted": 0.8904393206438668,
+                "Training_Time_Seconds": 0.5333608000073582,
+                "Inference_Time_Seconds": 0.0984812998212874
+            },
+            "confusion_matrix": [
+                [
+                    1409,
+                    45,
+                    2,
+                    5
+                ],
+                [
+                    50,
+                    1287,
+                    95,
+                    12
+                ],
+                [
+                    0,
+                    140,
+                    1296,
+                    180
+                ],
+                [
+                    0,
+                    0,
+                    135,
+                    1431
+                ]
+            ],
+            "model_parameters": {
+                "Dummy Classifier": {
+                    "constant": null,
+                    "random_state": 42,
+                    "strategy": "most_frequent"
+                },
+                "Logistic Regression": {
+                    "C": "deprecated",
+                    "alpha": 1.0,
+                    "class_weight": null,
+                    "dual": "deprecated",
+                    "fit_intercept": true,
+                    "intercept_scaling": "deprecated",
+                    "l1_ratio": 0.0,
+                    "max_iter": 2000,
+                    "random_state": 42,
+                    "solver": "auto",
+                    "tol": 0.0001,
+                    "verbose": 0,
+                    "warm_start": false
+                },
+                "Random Forest": {
+                    "bootstrap": true,
+                    "categorical_features": null,
+                    "ccp_alpha": 0.0,
+                    "class_weight": null,
+                    "criterion": "gini",
+                    "max_depth": 16,
+                    "max_features": "sqrt",
+                    "max_leaf_nodes": null,
+                    "max_samples": null,
+                    "min_impurity_decrease": 0.0,
+                    "min_samples_leaf": 5,
+                    "min_samples_split": 2,
+                    "min_weight_fraction_leaf": 0.0,
+                    "monotonic_cst": null,
+                    "n_estimators": 100,
+                    "n_jobs": 4,
+                    "oob_score": false,
+                    "random_state": 42,
+                    "verbose": 0,
+                    "warm_start": false
+                }
+            },
+            "model_artifact": "best_congestion_model.joblib"
+        },
+        "accident_risk": {
+            "target": "accident_risk_target",
+            "class_labels": [
+                0,
+                1
+            ],
+            "class_names": [
+                "Lower Proxy Risk",
+                "Elevated Proxy Risk"
+            ],
+            "class_weight": "balanced",
+            "selection_metric": "F1_Positive",
+            "best_model": "Random Forest",
+            "training_observations": 28382,
+            "validation_observations": 6086,
+            "test_observations": 6087,
+            "validation_scores": {
+                "Dummy Classifier": 0.0,
+                "Logistic Regression": 0.9119754350051177,
+                "Random Forest": 0.9566630552546046
+            },
+            "test_metrics": {
+                "Task": "accident_risk",
+                "Model": "Random Forest",
+                "Dataset": "Testing",
+                "Observations": 6087,
+                "Accuracy": 0.981928700509282,
+                "Balanced_Accuracy": 0.9859621107757877,
+                "Precision_Macro": 0.9523248399679936,
+                "Recall_Macro": 0.9859621107757877,
+                "F1_Macro": 0.9681332319033766,
+                "F1_Weighted": 0.9822524892855504,
+                "Training_Time_Seconds": 0.47217079997062683,
+                "Inference_Time_Seconds": 0.07742440002039075,
+                "Precision_Positive": 0.90625,
+                "Recall_Positive": 0.9919517102615694,
+                "F1_Positive": 0.94716618635927,
+                "ROC_AUC": 0.9978860004717092,
+                "Average_Precision": 0.9878013607047819
+            },
+            "confusion_matrix": [
+                [
+                    4991,
+                    102
+                ],
+                [
+                    8,
+                    986
+                ]
+            ],
+            "model_parameters": {
+                "Dummy Classifier": {
+                    "constant": null,
+                    "random_state": 42,
+                    "strategy": "most_frequent"
+                },
+                "Logistic Regression": {
+                    "C": "deprecated",
+                    "alpha": 1.0,
+                    "class_weight": "balanced",
+                    "dual": "deprecated",
+                    "fit_intercept": true,
+                    "intercept_scaling": "deprecated",
+                    "l1_ratio": 0.0,
+                    "max_iter": 2000,
+                    "random_state": 42,
+                    "solver": "auto",
+                    "tol": 0.0001,
+                    "verbose": 0,
+                    "warm_start": false
+                },
+                "Random Forest": {
+                    "bootstrap": true,
+                    "categorical_features": null,
+                    "ccp_alpha": 0.0,
+                    "class_weight": "balanced",
+                    "criterion": "gini",
+                    "max_depth": 16,
+                    "max_features": "sqrt",
+                    "max_leaf_nodes": null,
+                    "max_samples": null,
+                    "min_impurity_decrease": 0.0,
+                    "min_samples_leaf": 5,
+                    "min_samples_split": 2,
+                    "min_weight_fraction_leaf": 0.0,
+                    "monotonic_cst": null,
+                    "n_estimators": 100,
+                    "n_jobs": 4,
+                    "oob_score": false,
+                    "random_state": 42,
+                    "verbose": 0,
+                    "warm_start": false
+                }
+            },
+            "model_artifact": "best_accident_risk_model.joblib"
+        }
+    }
+}
