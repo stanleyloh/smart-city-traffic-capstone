@@ -1,0 +1,295 @@
+﻿2026-12-11 19:19:54 | INFO     | part2_python.logging_config | Logging configured successfully. Level=INFO, File=docs\12_sample_pipeline.log
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | ============================================================
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | TRAFFIC DATA PIPELINE STARTED
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | ============================================================
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | Loading raw traffic dataset: [PROJECT_ROOT]\data\raw\Metro_Interstate_Traffic_Volume.csv
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | Raw dataset loaded successfully. Rows=48204, Columns=9
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | Starting source schema validation.
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | Schema validation PASSED. All 9 expected columns present.
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | Starting initial data quality assessment.
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | Dataset dimensions: 48204 rows x 9 columns
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | Total null values: 0
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | Distinct timestamps: 40575
+2026-12-11 19:19:54 | WARNING  | part2_python.pipeline | Detected 17 exact duplicate records. No records removed during assessment.
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | Column=holiday | Data type=str | Nulls=0 | Distinct=12
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | Column=temp | Data type=float64 | Nulls=0 | Distinct=5843
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | Column=rain_1h | Data type=float64 | Nulls=0 | Distinct=372
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | Column=snow_1h | Data type=float64 | Nulls=0 | Distinct=12
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | Column=clouds_all | Data type=int64 | Nulls=0 | Distinct=60
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | Column=weather_main | Data type=str | Nulls=0 | Distinct=11
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | Column=weather_description | Data type=str | Nulls=0 | Distinct=38
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | Column=date_time | Data type=str | Nulls=0 | Distinct=40575
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | Column=traffic_volume | Data type=int64 | Nulls=0 | Distinct=6704
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | Source row count | Actual=48204 | Expected=48204 | PASS
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | Source column count | Actual=9 | Expected=9 | PASS
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | Distinct timestamps | Actual=40575 | Expected=40575 | PASS
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | Exact duplicate records | Actual=17 | Expected=17 | PASS
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | Original null values | Actual=0 | Expected=0 | PASS
+2026-12-11 19:19:54 | INFO     | part2_python.pipeline | Raw data assessment PASSED. All Part 1 baseline checks matched.
+2026-12-11 19:19:54 | INFO     | part2_python.data_cleaning | Starting source data cleaning.
+2026-12-11 19:19:54 | WARNING  | part2_python.data_cleaning | Removed 17 exact duplicate records. Remaining rows=48187
+2026-12-11 19:19:54 | INFO     | part2_python.data_cleaning | Categorical validation: holiday. No changes required.
+2026-12-11 19:19:54 | INFO     | part2_python.data_cleaning | Categorical validation: weather_main. No changes required.
+2026-12-11 19:19:54 | INFO     | part2_python.data_cleaning | Categorical validation: weather_description. No changes required.
+2026-12-11 19:19:54 | INFO     | part2_python.data_cleaning | Timestamp parsing completed. Invalid timestamps=0
+2026-12-11 19:19:54 | WARNING  | part2_python.data_cleaning | Converted 10 invalid zero Kelvin temperatures to null.
+2026-12-11 19:19:54 | WARNING  | part2_python.data_cleaning | Converted 1 documented anomalous rainfall records to null.
+2026-12-11 19:19:54 | WARNING  | part2_python.data_cleaning | Flagged 60 traffic records across 46 distinct hours. Records retained for transparency.
+2026-12-11 19:19:54 | WARNING  | part2_python.data_cleaning | Corrected holiday labels for 1348 records across 53 identified holiday dates.
+2026-12-11 19:19:54 | WARNING  | part2_python.data_cleaning | Flagged 78 anomalous weather records. These records will be excluded from weather aggregation.
+2026-12-11 19:19:54 | INFO     | part2_python.data_cleaning | Temperature conversion completed.
+2026-12-11 19:19:54 | INFO     | part2_python.data_cleaning | Cleaned source rows | Actual=48187 | Expected=48187 | PASS
+2026-12-11 19:19:54 | INFO     | part2_python.data_cleaning | Distinct timestamps | Actual=40575 | Expected=40575 | PASS
+2026-12-11 19:19:54 | INFO     | part2_python.data_cleaning | Removed duplicates | Actual=17 | Expected=17 | PASS
+2026-12-11 19:19:54 | INFO     | part2_python.data_cleaning | Null temperature records | Actual=10 | Expected=10 | PASS
+2026-12-11 19:19:54 | INFO     | part2_python.data_cleaning | Null rainfall records | Actual=1 | Expected=1 | PASS
+2026-12-11 19:19:54 | INFO     | part2_python.data_cleaning | Flagged traffic records | Actual=60 | Expected=60 | PASS
+2026-12-11 19:19:54 | INFO     | part2_python.data_cleaning | Flagged traffic hours | Actual=46 | Expected=46 | PASS
+2026-12-11 19:19:54 | INFO     | part2_python.data_cleaning | Identified holiday dates | Actual=53 | Expected=53 | PASS
+2026-12-11 19:19:54 | INFO     | part2_python.data_cleaning | Corrected holiday records | Actual=1348 | Expected=1348 | PASS
+2026-12-11 19:19:54 | INFO     | part2_python.data_cleaning | Flagged weather records | Actual=78 | Expected=78 | PASS
+2026-12-11 19:19:54 | INFO     | part2_python.data_cleaning | Source data cleaning validation PASSED. Checks=10
+2026-12-11 19:19:54 | INFO     | part2_python.data_cleaning | Source data cleaning completed. Rows=48187, Columns=14
+2026-12-11 19:19:54 | INFO     | part2_python.data_cleaning | Starting hourly consolidation. Source rows=48187
+2026-12-11 19:19:54 | INFO     | part2_python.data_cleaning | Repeated timestamp consistency validation passed.
+2026-12-11 19:19:54 | WARNING  | part2_python.data_cleaning | Excluded 78 flagged source records from weather aggregation.
+2026-12-11 19:20:00 | WARNING  | part2_python.data_cleaning | Consolidated 7612 excess source records. Final hourly rows=40575
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Total hourly rows | Actual=40575 | Expected=40575 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Hourly columns | Actual=15 | Expected=15 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Distinct timestamps | Actual=40575 | Expected=40575 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Duplicate timestamps | Actual=0 | Expected=0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Total source records | Actual=48187 | Expected=48187 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Eligible weather records | Actual=48109 | Expected=48109 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Consolidated excess records | Actual=7612 | Expected=7612 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Null traffic hours | Actual=0 | Expected=0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Flagged traffic hours | Actual=46 | Expected=46 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Flagged weather hours | Actual=78 | Expected=78 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Holiday hours | Actual=1203 | Expected=1203 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Non-holiday hours | Actual=39372 | Expected=39372 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Null temperature hours | Actual=84 | Expected=84 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Null Celsius temperature hours | Actual=84 | Expected=84 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Null rainfall hours | Actual=75 | Expected=75 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Null snowfall hours | Actual=74 | Expected=74 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Null cloud coverage hours | Actual=74 | Expected=74 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Null weather main hours | Actual=74 | Expected=74 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Null weather description hours | Actual=74 | Expected=74 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Hours without eligible weather | Actual=74 | Expected=74 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Hourly consolidation validation PASSED. Checks=20
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Hourly consolidation completed. Rows=40575, Columns=15
+2026-12-11 19:20:00 | INFO     | part2_python.missing_value_treatment | Starting hourly missing-value assessment.
+2026-12-11 19:20:00 | WARNING  | part2_python.missing_value_treatment | Column=temp | Missing=84 | Percentage=0.2070%
+2026-12-11 19:20:00 | WARNING  | part2_python.missing_value_treatment | Column=temp_celsius | Missing=84 | Percentage=0.2070%
+2026-12-11 19:20:00 | WARNING  | part2_python.missing_value_treatment | Column=rain_1h | Missing=75 | Percentage=0.1848%
+2026-12-11 19:20:00 | WARNING  | part2_python.missing_value_treatment | Column=snow_1h | Missing=74 | Percentage=0.1824%
+2026-12-11 19:20:00 | WARNING  | part2_python.missing_value_treatment | Column=clouds_all | Missing=74 | Percentage=0.1824%
+2026-12-11 19:20:00 | WARNING  | part2_python.missing_value_treatment | Column=weather_main | Missing=74 | Percentage=0.1824%
+2026-12-11 19:20:00 | WARNING  | part2_python.missing_value_treatment | Column=weather_description | Missing=74 | Percentage=0.1824%
+2026-12-11 19:20:00 | INFO     | part2_python.missing_value_treatment | Missing-value assessment completed.
+2026-12-11 19:20:00 | INFO     | part2_python.missing_value_treatment | Starting documented temperature imputation.
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Original hourly records | Actual=40575 | Expected=40575 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Original missing temperature hours | Actual=84 | Expected=84 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Original missing Celsius hours | Actual=84 | Expected=84 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Duplicate timestamps | Actual=0 | Expected=0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Pre-imputation assessment validation PASSED. Checks=4
+2026-12-11 19:20:00 | WARNING  | part2_python.missing_value_treatment | Block 1: Imputed 4 missing temperatures using linear interpolation.
+2026-12-11 19:20:00 | WARNING  | part2_python.missing_value_treatment | Block 2: Imputed 6 missing temperatures using linear interpolation.
+2026-12-11 19:20:00 | WARNING  | part2_python.missing_value_treatment | Retained 74 missing temperature hours. No eligible weather records available.
+2026-12-11 19:20:00 | INFO     | part2_python.missing_value_treatment | Temperature imputation completed. Original missing=84, Imputed=10, Remaining=74
+2026-12-11 19:20:00 | INFO     | part2_python.missing_value_treatment | Starting temperature imputation validation.
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Total hourly records | Actual=40575 | Expected=40575 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Total columns | Actual=16 | Expected=16 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Imputed temperature hours | Actual=10 | Expected=10 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Non-imputed hours | Actual=40565 | Expected=40565 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Block 1 imputed hours | Actual=4 | Expected=4 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Block 2 imputed hours | Actual=6 | Expected=6 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Remaining missing temperature hours | Actual=74 | Expected=74 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Remaining missing Celsius hours | Actual=74 | Expected=74 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Valid temperature hours | Actual=40501 | Expected=40501 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Imputed weather anomaly hours | Actual=0 | Expected=0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Imputed hours with null temperature | Actual=0 | Expected=0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Remaining missing with no eligible weather | Actual=74 | Expected=74 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Null imputation flags | Actual=0 | Expected=0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Invalid imputation flags | Actual=0 | Expected=0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Documented imputation values match | Actual=True | Expected=True | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Temperature completeness percentage | Actual=99.8176 | Expected=99.8176 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Temperature imputation validation PASSED. Checks=16
+2026-12-11 19:20:00 | INFO     | part2_python.missing_value_treatment | Temperature imputation validation completed.
+2026-12-11 19:20:00 | INFO     | part2_python.data_validation | Starting final hourly dataset validation.
+2026-12-11 19:20:00 | WARNING  | part2_python.data_validation | Temporal coverage: 40575 observed hours, 52551 expected hours, 11976 missing hours. Completeness=77.2107%. No artificial hourly records created.
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Total rows | Actual=40575 | Expected=40575 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Total columns | Actual=16 | Expected=16 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Distinct timestamps | Actual=40575 | Expected=40575 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Duplicate timestamps | Actual=0 | Expected=0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Null timestamps | Actual=0 | Expected=0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Earliest timestamp | Actual=2012-10-02 09:00:00 | Expected=2012-10-02 09:00:00 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Latest timestamp | Actual=2018-09-30 23:00:00 | Expected=2018-09-30 23:00:00 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Expected timeline hours | Actual=52551 | Expected=52551 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Missing timeline hours | Actual=11976 | Expected=11976 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Temporal completeness percentage | Actual=77.2107 | Expected=77.2107 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Total source records | Actual=48187 | Expected=48187 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Total eligible weather records | Actual=48109 | Expected=48109 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Null traffic volume | Actual=0 | Expected=0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Flagged traffic hours | Actual=46 | Expected=46 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Flagged weather hours | Actual=78 | Expected=78 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Holiday hours | Actual=1203 | Expected=1203 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Non-holiday hours | Actual=39372 | Expected=39372 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Null holiday labels | Actual=0 | Expected=0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Null temperature | Actual=74 | Expected=74 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Null Celsius temperature | Actual=74 | Expected=74 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Null rainfall | Actual=75 | Expected=75 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Null snowfall | Actual=74 | Expected=74 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Null cloud coverage | Actual=74 | Expected=74 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Null weather main | Actual=74 | Expected=74 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Null weather description | Actual=74 | Expected=74 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Imputed temperature hours | Actual=10 | Expected=10 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Hours without eligible weather | Actual=74 | Expected=74 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Complete weather hours | Actual=40500 | Expected=40500 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Complete weather percentage | Actual=99.8152 | Expected=99.8152 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Invalid traffic anomaly flags | Actual=0 | Expected=0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Invalid weather anomaly flags | Actual=0 | Expected=0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Invalid holiday flags | Actual=0 | Expected=0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Invalid temperature imputation flags | Actual=0 | Expected=0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Average traffic volume | Actual=3290.6505 | Expected=3290.6505 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Minimum traffic volume | Actual=0 | Expected=0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Maximum traffic volume | Actual=7280 | Expected=7280 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Median traffic volume | Actual=3427.0 | Expected=3427 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Average temperature Kelvin | Actual=281.3864 | Expected=281.3864 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Minimum temperature Kelvin | Actual=243.39 | Expected=243.39 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Maximum temperature Kelvin | Actual=310.07 | Expected=310.07 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Final hourly dataset validation PASSED. Checks=40
+2026-12-11 19:20:00 | INFO     | part2_python.data_validation | Final hourly dataset validation completed. Rows=40575, Columns=16
+2026-12-11 19:20:00 | INFO     | part2_python.data_validation | Exporting validated hourly dataset: [PROJECT_ROOT]\data\processed\traffic_hourly_python.csv
+2026-12-11 19:20:00 | INFO     | part2_python.data_validation | Processed dataset exported successfully. Rows=40575, Columns=16, File=[PROJECT_ROOT]\data\processed\traffic_hourly_python.csv
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | ============================================================
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | FEATURE ENGINEERING STARTED
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Input dimensions: Rows=40575, Columns=16
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Starting temporal feature engineering.
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Created 11 temporal features.
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Starting cyclical feature encoding.
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Created 6 cyclical features.
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Starting weather feature engineering.
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Weather classification distribution:
+weather_classification
+Single Weather Condition       35153
+Multiple Weather Conditions     5348
+Missing Weather                   74
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Created 14 weather classification and encoding features.
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Creating derived weather indicators.
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Created 4 derived weather indicators.
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Starting numerical feature transformations.
+2026-12-11 19:20:00 | WARNING  | part2_python.feature_engineering | Full-dataset scaling is for descriptive analytics only. Refit scaling on training data for Part 3.
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Normalisation and standardisation completed: temp_celsius
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Normalisation and standardisation completed: clouds_all
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Created 4 numerical transformation features.
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Starting traffic classification.
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Traffic quartiles: Q1=1248.5, Q2=3427.0, Q3=4952.0
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Part 1 traffic category distribution:
+traffic_category
+Low       26060
+Medium     8408
+High       6107
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Quartile congestion distribution:
+congestion_level
+High        10145
+Moderate    10144
+Low         10144
+Severe      10142
+2026-12-11 19:20:00 | WARNING  | part2_python.feature_engineering | Descriptive congestion thresholds must be recalculated using training data for Part 3.
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Created 3 traffic classification features.
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Starting feature validation.
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Total rows | Actual=40575 | Expected=40575 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Total columns | Actual=58 | Expected=58 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Engineered feature count | Actual=42 | Expected=42 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Distinct timestamps | Actual=40575 | Expected=40575 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Duplicate timestamps | Actual=0 | Expected=0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Original columns preserved | Actual=True | Expected=True | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Minimum year | Actual=2012 | Expected=2012 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Maximum year | Actual=2018 | Expected=2018 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Minimum hour | Actual=0 | Expected=0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Maximum hour | Actual=23 | Expected=23 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Distinct hour categories | Actual=24 | Expected=24 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Weekend hours | Actual=11596 | Expected=11596 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Weekday hours | Actual=28979 | Expected=28979 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Single weather condition hours | Actual=35153 | Expected=35153 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Multiple weather condition hours | Actual=5348 | Expected=5348 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Missing weather hours | Actual=74 | Expected=74 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Low traffic hours | Actual=26060 | Expected=26060 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Medium traffic hours | Actual=8408 | Expected=8408 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | High traffic hours | Actual=6107 | Expected=6107 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Quartile congestion categories | Actual=4 | Expected=4 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Null congestion classifications | Actual=0 | Expected=0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Valid encoded congestion values | Actual=True | Expected=True | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Missing rainfall indicators | Actual=75 | Expected=75 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Missing snowfall indicators | Actual=74 | Expected=74 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Weather encoding consistency | Actual=True | Expected=True | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | hour cyclical identity | Actual=True | Expected=True | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | day_of_week cyclical identity | Actual=True | Expected=True | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | month cyclical identity | Actual=True | Expected=True | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | temp_celsius normalised minimum | Actual=0.0 | Expected=0.0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | temp_celsius normalised maximum | Actual=1.0 | Expected=1.0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | temp_celsius standardised mean | Actual=0.0 | Expected=0.0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | temp_celsius standardised deviation | Actual=1.0 | Expected=1.0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | temp_celsius missing values preserved | Actual=True | Expected=True | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | clouds_all normalised minimum | Actual=0.0 | Expected=0.0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | clouds_all normalised maximum | Actual=1.0 | Expected=1.0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | clouds_all standardised mean | Actual=-0.0 | Expected=0.0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | clouds_all standardised deviation | Actual=1.0 | Expected=1.0 | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | clouds_all missing values preserved | Actual=True | Expected=True | PASS
+2026-12-11 19:20:00 | INFO     | part2_python.data_cleaning | Feature engineering validation validation PASSED. Checks=38
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Feature validation completed. Rows=40575, Columns=58
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Feature engineering completed. Rows=40575, Columns=58
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | ============================================================
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Exporting engineered dataset: [PROJECT_ROOT]\data\processed\traffic_features_python.csv
+2026-12-11 19:20:00 | INFO     | part2_python.feature_engineering | Feature dataset exported successfully. Rows=40575, Columns=58, File=[PROJECT_ROOT]\data\processed\traffic_features_python.csv
+2026-12-11 19:20:00 | INFO     | part2_python.visualisations | ============================================================
+2026-12-11 19:20:00 | INFO     | part2_python.visualisations | TRAFFIC VISUALISATIONS STARTED
+2026-12-11 19:20:00 | INFO     | part2_python.visualisations | ============================================================
+2026-12-11 19:20:00 | INFO     | part2_python.visualisations | Visualisation input: Rows=40575, Columns=58
+2026-12-11 19:20:00 | INFO     | part2_python.visualisations | Matplotlib style configured. DPI=300
+2026-12-11 19:20:00 | INFO     | part2_python.visualisations | Generating Figure 01: Hourly traffic patterns.
+2026-12-11 19:20:00 | INFO     | part2_python.visualisations | Weekday peak hour=16:00 | Average traffic=6240.8820
+2026-12-11 19:20:00 | INFO     | part2_python.visualisations | Weekend peak hour=13:00 | Average traffic=4407.6115
+2026-12-11 19:20:01 | INFO     | part2_python.visualisations | Figure exported successfully. File=[PROJECT_ROOT]\part2_python\figures\01_hourly_traffic_weekday_weekend.png | Size=276368 bytes
+2026-12-11 19:20:01 | INFO     | part2_python.visualisations | Generating Figure 02: Traffic volume distribution.
+2026-12-11 19:20:01 | INFO     | part2_python.visualisations | Traffic distribution quartiles: Q1=1248.5 | Median=3427.0 | Q3=4952.0
+2026-12-11 19:20:01 | INFO     | part2_python.visualisations | Figure exported successfully. File=[PROJECT_ROOT]\part2_python\figures\02_traffic_volume_distribution.png | Size=152644 bytes
+2026-12-11 19:20:01 | INFO     | part2_python.visualisations | Generating Figure 03: Traffic by weather condition.
+2026-12-11 19:20:01 | INFO     | part2_python.visualisations | Weather summary:
+              average_traffic  observed_hours
+weather_main                                 
+Squall             420.000000               1
+Mist              2793.197831            1936
+Fog               2797.384615              52
+Drizzle           3034.832402             179
+Clear             3055.325776           13365
+Snow              3175.642628            1248
+Thunderstorm      3218.726891             238
+Rain              3432.856545            2628
+Clouds            3623.055910           15042
+Haze              3694.199134             462
+Smoke             4443.000000               2
+2026-12-11 19:20:01 | INFO     | part2_python.visualisations | Single weather observations=35153
+2026-12-11 19:20:01 | INFO     | part2_python.visualisations | Figure exported successfully. File=[PROJECT_ROOT]\part2_python\figures\03_average_traffic_by_weather.png | Size=207300 bytes
+2026-12-11 19:20:01 | INFO     | part2_python.visualisations | Generating Figure 04: Temperature relationship.
+2026-12-11 19:20:01 | INFO     | part2_python.visualisations | Temperature correlation: Pearson r=0.139370 | Valid observations=40501 | Excluded missing observations=74
+2026-12-11 19:20:02 | INFO     | part2_python.visualisations | Figure exported successfully. File=[PROJECT_ROOT]\part2_python\figures\04_temperature_vs_traffic.png | Size=3369264 bytes
+2026-12-11 19:20:02 | INFO     | part2_python.visualisations | Generating Figure 05: Temporal traffic heatmap.
+2026-12-11 19:20:02 | INFO     | part2_python.visualisations | Heatmap peak: Day=Wednesday | Hour=16:00 | Average traffic=6414.2619
+2026-12-11 19:20:03 | INFO     | part2_python.visualisations | Figure exported successfully. File=[PROJECT_ROOT]\part2_python\figures\05_traffic_day_hour_heatmap.png | Size=451397 bytes
+2026-12-11 19:20:03 | INFO     | part2_python.data_cleaning | Generated figure count | Actual=5 | Expected=5 | PASS
+2026-12-11 19:20:03 | INFO     | part2_python.data_cleaning | Unique figure filenames | Actual=5 | Expected=5 | PASS
+2026-12-11 19:20:03 | INFO     | part2_python.data_cleaning | Existing figure files | Actual=5 | Expected=5 | PASS
+2026-12-11 19:20:03 | INFO     | part2_python.data_cleaning | Non-empty figure files | Actual=5 | Expected=5 | PASS
+2026-12-11 19:20:03 | INFO     | part2_python.data_cleaning | PNG figure files | Actual=5 | Expected=5 | PASS
+2026-12-11 19:20:03 | INFO     | part2_python.data_cleaning | Open figures remaining | Actual=0 | Expected=0 | PASS
+2026-12-11 19:20:03 | INFO     | part2_python.data_cleaning | Visualisation validation PASSED. Checks=6
+2026-12-11 19:20:03 | INFO     | part2_python.visualisations | All 5 visualisations generated successfully.
+2026-12-11 19:20:03 | INFO     | part2_python.visualisations | ============================================================
+2026-12-11 19:20:03 | INFO     | part2_python.visualisations | TRAFFIC VISUALISATIONS COMPLETED
+2026-12-11 19:20:03 | INFO     | part2_python.visualisations | ============================================================
+2026-12-11 19:20:03 | INFO     | part2_python.pipeline | Generated 5 analytical figures.
+2026-12-11 19:20:03 | INFO     | part2_python.pipeline | ============================================================
+2026-12-11 19:20:03 | INFO     | part2_python.pipeline | TRAFFIC DATA PIPELINE COMPLETED SUCCESSFULLY
+2026-12-11 19:20:03 | INFO     | part2_python.pipeline | Milestone 7: Visualisation generation completed
+2026-12-11 19:20:03 | INFO     | part2_python.pipeline | ============================================================
+

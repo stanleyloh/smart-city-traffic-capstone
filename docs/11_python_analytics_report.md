@@ -1,0 +1,241 @@
+# Python Data Analytics Report
+
+## Smart City Traffic Intelligence Capstone
+### Part 2 — Python Data Analytics
+
+**Author:** Stanley Loh  
+**Dataset:** Metro Interstate Traffic Volume  
+**Analysis period:** October 2012 – September 2018
+
+## 1. Executive Summary
+
+Part 2 implements a reproducible Python-based traffic analytics
+pipeline that independently replicates and extends the SQLite
+data processing and analytical methodologies established in
+Part 1.
+
+The pipeline transforms 48,204 raw records into 40,575 unique
+hourly traffic observations, enriches the processed dataset
+with engineered features, generates analytical visualisations
+and provides an interactive command-line application.
+
+Independent reconciliation against the SQLite reference
+dataset achieved a 100% accepted match rate across 649,200
+compared cells.
+
+## 2. Data Processing and Quality Management
+
+The Python pipeline incorporates schema validation, timestamp
+parsing, duplicate removal, anomaly detection, missing value
+treatment and hourly consolidation.
+
+| Data Quality Metric | Result |
+|---|---:|
+| Original records | 48,204 |
+| Exact duplicates removed | 17 |
+| Cleaned source records | 48,187 |
+| Consolidated excess records | 7,612 |
+| Final hourly observations | 40,575 |
+| Duplicate hourly timestamps | 0 |
+| Flagged traffic anomaly hours | 46 |
+| Flagged weather source records | 78 |
+| Imputed temperature observations | 10 |
+| Missing weather hours | 74 |
+| Missing historical hours | 11,976 |
+| Temporal completeness | 77.21% |
+
+Anomalous traffic observations were retained and flagged
+rather than removed to preserve analytical transparency.
+
+Invalid weather observations were excluded from the relevant
+weather aggregation process. Temperature gaps were treated
+using bounded interpolation where supported by neighbouring
+valid observations.
+
+Missing historical traffic hours were not artificially
+generated.
+
+## 3. Feature Engineering
+
+The processed hourly dataset was expanded from 16 to 58
+columns through the creation of 42 additional features.
+
+The engineered features include:
+
+- Temporal attributes such as year, month, day and hour.
+- Weekday and weekend indicators.
+- Cyclical encoding of hour, day of week and month.
+- Multi-label encoding of weather conditions.
+- Derived rainfall, snowfall, adverse weather and
+  low-visibility indicators.
+- Min-max normalisation and standardisation of
+  temperature and cloud coverage.
+- Fixed traffic categories for continuity with Part 1.
+- Quartile-based congestion classification.
+
+### Quartile-Based Congestion Classification
+
+| Congestion Level | Traffic Volume | Observed Hours |
+|---|---|---:|
+| Low | Up to 1,248.5 | 10,144 |
+| Moderate | Above 1,248.5 to 3,427 | 10,144 |
+| High | Above 3,427 to 4,952 | 10,145 |
+| Severe | Above 4,952 | 10,142 |
+
+These thresholds describe the historical traffic distribution
+and do not represent externally established road capacity
+or engineering congestion standards.
+
+For predictive modelling in Part 3, statistical thresholds
+and scaling parameters will be fitted using training data
+only to mitigate data leakage.
+
+## 4. Key Analytical Findings
+
+### Traffic Overview
+
+| Metric | Result |
+|---|---:|
+| Observed hours | 40,575 |
+| Total observed traffic volume | 133,518,143 |
+| Average hourly traffic volume | 3,290.65 |
+| Median hourly traffic volume | 3,427 |
+| Minimum hourly traffic volume | 0 |
+| Maximum hourly traffic volume | 7,280 |
+| Average temperature | 8.24°C |
+
+### Temporal Traffic Patterns
+
+Weekday traffic exhibits two prominent peaks associated
+with morning and evening commuting periods.
+
+The highest average weekday hourly traffic occurs at
+16:00, with approximately 6,241 vehicles per hour.
+
+Weekend traffic follows a flatter daytime distribution,
+with less pronounced commuting peaks.
+
+The day-hour heatmap identifies Wednesday at 16:00 as
+the highest average day-hour combination, with approximately
+6,414 vehicles per hour.
+
+### Weather and Temperature
+
+Among single weather conditions with at least 100 observed
+hours, Haze records the highest average traffic volume
+at approximately 3,694 vehicles per hour.
+
+Weather categories with limited observations, including
+Smoke and Squall, are explicitly identified to discourage
+unsupported conclusions.
+
+Temperature and traffic volume exhibit a weak positive
+Pearson correlation of approximately 0.1394, based on
+40,501 valid observations.
+
+These relationships are observational and should not
+be interpreted as evidence of causation.
+
+## 5. Analytical Visualisations
+
+Five automated Matplotlib visualisations were generated:
+
+1. Average hourly traffic: weekday versus weekend.
+2. Traffic volume distribution and congestion quartiles.
+3. Average traffic volume by weather condition.
+4. Relationship between temperature and traffic volume.
+5. Average traffic volume by day of week and hour.
+
+All visualisations are exported as high-resolution PNG
+files and can be regenerated by executing the pipeline.
+
+## 6. Interactive Command-Line Application
+
+The command-line application supports five analytical
+commands:
+
+- Summary
+- Hourly traffic analysis
+- Weather condition analysis
+- Congestion distribution
+- Daily traffic analysis
+
+The application incorporates input validation, exception
+handling, case-insensitive weather searches and warnings
+for insufficient observations.
+
+Functional tests confirmed that valid commands execute
+successfully, invalid arguments return appropriate error
+messages and empty query results are handled gracefully.
+
+## 7. Validation and Reproducibility
+
+The Python pipeline successfully passed 139 automated
+baseline and analytical validation checks.
+
+The CLI passed 35 recorded functional, analytical,
+input-handling and logging verification checks.
+
+### SQLite–Python Reconciliation
+
+| Reconciliation Metric | Result |
+|---|---:|
+| Matched timestamps | 40,575 |
+| Compared columns | 16 |
+| Compared cells | 649,200 |
+| Exact matches | 649,035 |
+| Numeric tolerance matches | 165 |
+| Order-only matches | 0 |
+| Null mismatches | 0 |
+| Value mismatches | 0 |
+| Uncompared cells | 0 |
+| Accepted match rate | 100% |
+| Passed columns | 16/16 |
+
+The 165 numerical tolerance matches were accepted within
+an absolute tolerance of 0.000001.
+
+A subsequent end-to-end pipeline execution reproduced the
+same reconciliation results and analytical visualisations.
+
+Detailed column-level evidence is retained in
+10_sqlite_python_reconciliation.csv.
+
+## 8. Logging and Exception Handling
+
+Centralised logging supports DEBUG, INFO, WARNING and ERROR
+levels.
+
+The pipeline records dataset dimensions, processing
+operations, anomaly treatment, validation outcomes and
+generated artefacts.
+
+The CLI records command execution, user arguments,
+invalid inputs and analytical warnings.
+
+Exceptions are logged and appropriate non-zero exit codes
+are returned for unsuccessful executions.
+
+## 9. Limitations
+
+- Historical temporal coverage is approximately 77.21%.
+- Traffic anomalies may influence descriptive statistics.
+- Some weather conditions have limited observations.
+- Traffic volume alone does not measure actual road capacity.
+- Weather associations do not establish causal relationships.
+- Dataset-wide transformations are descriptive and must
+  be refitted on training data for predictive modelling.
+
+## 10. Conclusion
+
+Part 2 establishes a modular, reproducible and independently
+validated Python traffic analytics framework.
+
+The reconciliation results demonstrate consistency between
+the SQLite and Python implementations, while the engineered
+features, visualisations and command-line application extend
+the analytical capabilities of Part 1.
+
+The processed dataset provides a validated foundation for
+Part 3, which will focus on machine learning, predictive
+traffic modelling and congestion risk assessment.
