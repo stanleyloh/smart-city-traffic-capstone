@@ -1,0 +1,126 @@
+{
+    "random_state": 42,
+    "source_rows": 40575,
+    "source_columns": 58,
+    "predictor_count": 31,
+    "feature_columns": [
+        "hour",
+        "day_of_week",
+        "month",
+        "is_weekend",
+        "is_holiday",
+        "hour_sin",
+        "hour_cos",
+        "day_of_week_sin",
+        "day_of_week_cos",
+        "month_sin",
+        "month_cos",
+        "temp_celsius",
+        "rain_1h",
+        "snow_1h",
+        "clouds_all",
+        "weather_clear",
+        "weather_clouds",
+        "weather_rain",
+        "weather_drizzle",
+        "weather_mist",
+        "weather_fog",
+        "weather_haze",
+        "weather_smoke",
+        "weather_snow",
+        "weather_thunderstorm",
+        "weather_squall",
+        "weather_missing",
+        "has_rainfall",
+        "has_snowfall",
+        "adverse_weather",
+        "low_visibility_weather"
+    ],
+    "target_columns": [
+        "traffic_volume",
+        "congestion_target",
+        "accident_risk_target"
+    ],
+    "excluded_leakage_features": [
+        "traffic_volume",
+        "traffic_category",
+        "congestion_level",
+        "congestion_level_encoded",
+        "traffic_volume_anomaly",
+        "temp_celsius_normalised",
+        "temp_celsius_standardised",
+        "clouds_all_normalised",
+        "clouds_all_standardised",
+        "source_record_count",
+        "eligible_weather_record_count",
+        "weather_data_anomaly",
+        "temp_imputed"
+    ],
+    "congestion_thresholds": {
+        "q1": 1211.0,
+        "median": 3364.0,
+        "q3": 4943.0
+    },
+    "historical_imputation_reverted": true,
+    "preprocessor_fit_scope": "training_only",
+    "weather_availability_assumption": "Contemporaneous or forecast weather inputs",
+    "accident_risk_definition": "High or severe congestion combined with adverse or low-visibility weather. Educational proxy, not actual accident risk.",
+    "partitions": {
+        "training": {
+            "rows": 28402,
+            "start": "2012-10-02 09:00:00",
+            "end": "2017-05-10 04:00:00"
+        },
+        "validation": {
+            "rows": 6086,
+            "start": "2017-05-10 05:00:00",
+            "end": "2018-01-19 14:00:00"
+        },
+        "testing": {
+            "rows": 6087,
+            "start": "2018-01-19 15:00:00",
+            "end": "2018-09-30 23:00:00"
+        }
+    },
+    "target_distributions": {
+        "training": {
+            "congestion": {
+                "Low": 7106,
+                "Moderate": 7096,
+                "High": 7105,
+                "Severe": 7095
+            },
+            "accident_risk_proxy": {
+                "lower_risk": 24534,
+                "elevated_risk": 3848,
+                "unknown_risk": 20
+            }
+        },
+        "validation": {
+            "congestion": {
+                "Low": 1433,
+                "Moderate": 1463,
+                "High": 1626,
+                "Severe": 1564
+            },
+            "accident_risk_proxy": {
+                "lower_risk": 5177,
+                "elevated_risk": 909,
+                "unknown_risk": 0
+            }
+        },
+        "testing": {
+            "congestion": {
+                "Low": 1461,
+                "Moderate": 1444,
+                "High": 1616,
+                "Severe": 1566
+            },
+            "accident_risk_proxy": {
+                "lower_risk": 5093,
+                "elevated_risk": 994,
+                "unknown_risk": 0
+            }
+        }
+    }
+}

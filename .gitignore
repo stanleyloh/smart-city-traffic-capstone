@@ -278,3 +278,9 @@ Thumbs.db
 
 # Part 3 machine learning virtual environment
 .venv_ml/
+
+# Part 3 generated machine learning model artefacts
+*.joblib
+*.pkl
+*.pt
+*.pth
