@@ -284,3 +284,6 @@ Thumbs.db
 *.pkl
 *.pt
 *.pth
+
+# Generated machine learning prediction datasets
+part3_machine_learning/reports/*_predictions.csv
