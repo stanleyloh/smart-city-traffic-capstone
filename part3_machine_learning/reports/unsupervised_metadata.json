@@ -1,0 +1,53 @@
+{
+    "random_state": 42,
+    "clustering_algorithm": "K-Means",
+    "cluster_features": [
+        "traffic_volume",
+        "hour_sin",
+        "hour_cos",
+        "is_weekend",
+        "temp_celsius",
+        "clouds_all"
+    ],
+    "candidate_clusters": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+    ],
+    "selected_k": 3,
+    "cluster_selection_method": "Highest sampled training silhouette score",
+    "silhouette_sample_size": 2500,
+    "silhouette_scores": {
+        "Training": 0.25894807185222796,
+        "Validation": 0.25894713587130996,
+        "Testing": 0.25588327447626175
+    },
+    "preprocessing": "Training-only median imputation and standard scaling",
+    "cluster_profile_records": 9,
+    "association_algorithm": "Apriori",
+    "association_rule_thresholds": {
+        "minimum_support": 0.02,
+        "minimum_confidence": 0.6,
+        "minimum_lift": 1.2,
+        "maximum_itemset_length": 3
+    },
+    "frequent_itemsets": 267,
+    "selected_association_rules": 18,
+    "validation_rules_retaining_thresholds": 18,
+    "test_rules_retaining_thresholds": 18,
+    "training_only_selection": true,
+    "limitations": [
+        "Clusters describe historical traffic profiles.",
+        "Observed traffic volume is a clustering input.",
+        "Cluster labels are arbitrary identifiers.",
+        "PCA is a two-dimensional projection only.",
+        "Association rules indicate co-occurrence, not causal relationships.",
+        "Weather conditions may overlap.",
+        "Congestion thresholds come from training data.",
+        "Findings apply to the observed traffic corridor."
+    ]
+}

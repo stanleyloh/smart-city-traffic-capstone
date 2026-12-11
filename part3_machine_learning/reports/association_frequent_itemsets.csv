@@ -1,0 +1,268 @@
+support,itemsets,Itemset_Length
+0.970283782832195,Holiday: No,1
+0.7145271459756355,Day: Weekday,1
+0.6848109288078305,Day: Weekday AND Holiday: No,2
+0.3891979438067742,Weather: Clouds,1
+0.3759594394760932,Holiday: No AND Weather: Clouds,2
+0.32163227941694245,Weather: Clear,1
+0.3137455108795155,Holiday: No AND Weather: Clear,2
+0.2854728540243645,Day: Weekend,1
+0.2854728540243645,Day: Weekend AND Holiday: No,2
+0.2805084149003591,Day: Weekday AND Weather: Clouds,2
+0.2672699105696782,Day: Weekday AND Holiday: No AND Weather: Clouds,3
+0.2520597141046405,Time: Overnight,1
+0.2501936483346243,Congestion: Low,1
+0.2501584395465108,Congestion: High,1
+0.24984156045348918,Congestion: Moderate,1
+0.24980635166537568,Congestion: Severe,1
+0.24818674741215407,Time: Midday,1
+0.2469192310400676,Congestion: Severe AND Holiday: No,2
+0.2444546158721217,Holiday: No AND Time: Overnight,2
+0.24378564889796492,Congestion: High AND Holiday: No,2
+0.2410393634251109,Congestion: Low AND Holiday: No,2
+0.24086331948454334,Congestion: Severe AND Day: Weekday,2
+0.24082811069642984,Holiday: No AND Time: Midday,2
+0.2385395394690515,Congestion: Moderate AND Holiday: No,2
+0.23797619885923527,Congestion: Severe AND Day: Weekday AND Holiday: No,3
+0.22266037602985705,Day: Weekday AND Weather: Clear,2
+0.21494965143299768,Congestion: Low AND Time: Overnight,2
+0.2147736074924301,Day: Weekday AND Holiday: No AND Weather: Clear,3
+0.20811914653897612,Congestion: Low AND Holiday: No AND Time: Overnight,3
+0.17995211604816563,Day: Weekday AND Time: Overnight,2
+0.17720583057531158,Day: Weekday AND Time: Midday,2
+0.1723470178156468,Day: Weekday AND Holiday: No AND Time: Overnight,3
+0.17030490810506302,Time: Late Evening,1
+0.16984719385958735,Day: Weekday AND Holiday: No AND Time: Midday,3
+0.16857967748750088,Congestion: Low AND Day: Weekday,2
+0.16555172170973875,Time: Evening Peak,1
+0.16534046898105767,Holiday: No AND Time: Late Evening,2
+0.16389690866840365,Time: Morning Peak,1
+0.16069290895007393,Holiday: No AND Time: Evening Peak,2
+0.15942539257798746,Congestion: Low AND Day: Weekday AND Holiday: No,3
+0.1589676783325118,Holiday: No AND Time: Morning Peak,2
+0.15477783254700372,Congestion: Moderate AND Day: Weekday,2
+0.15051756918526865,Congestion: Low AND Day: Weekday AND Time: Overnight,3
+0.15030631645658757,Congestion: High AND Day: Weekday,2
+0.1439335258080417,Congestion: High AND Day: Weekday AND Holiday: No,3
+0.14347581156256603,Congestion: Moderate AND Day: Weekday AND Holiday: No,3
+0.14287726216463628,Congestion: High AND Time: Midday,2
+0.14122244912330117,Weather: Mist,1
+0.1399901415393282,Congestion: Moderate AND Time: Late Evening,2
+0.13910992183649037,Congestion: High AND Holiday: No AND Time: Midday,3
+0.13682135060911205,Holiday: No AND Weather: Mist,2
+0.13594113090627422,Congestion: Moderate AND Holiday: No AND Time: Late Evening,3
+0.13337088937398775,Weather: Rain,1
+0.13062460390113373,Holiday: No AND Weather: Rain,2
+0.121998450813323,Day: Weekday AND Time: Late Evening,2
+0.11858319836631223,Day: Weekday AND Time: Evening Peak,2
+0.11703401168931765,Day: Weekday AND Holiday: No AND Time: Late Evening,3
+0.11678755017252306,Day: Weekday AND Time: Morning Peak,2
+0.11372438560664742,Day: Weekday AND Holiday: No AND Time: Evening Peak,3
+0.11185831983663122,Day: Weekday AND Holiday: No AND Time: Morning Peak,3
+0.11080205619322583,Time: Midday AND Weather: Clouds,2
+0.10868952890641505,Day: Weekend AND Weather: Clouds,2
+0.10868952890641505,Day: Weekend AND Holiday: No AND Weather: Clouds,3
+0.10854869375396099,Congestion: Severe AND Weather: Clouds,2
+0.10791493556791776,Congestion: High AND Weather: Clouds,2
+0.10717555101753398,Holiday: No AND Time: Midday AND Weather: Clouds,3
+0.10706992465319344,Congestion: Severe AND Holiday: No AND Weather: Clouds,3
+0.10534469403563129,Congestion: High AND Holiday: No AND Weather: Clouds,3
+0.10397155129920428,Congestion: Severe AND Day: Weekday AND Weather: Clouds,3
+0.10224632068164213,Day: Weekday AND Weather: Mist,2
+0.10016900218294486,Congestion: Moderate AND Day: Weekday AND Time: Late Evening,3
+0.09985212308992325,Congestion: High AND Day: Weekend AND Holiday: No,3
+0.09985212308992325,Congestion: High AND Day: Weekend,2
+0.09897190338708542,Day: Weekend AND Weather: Clear,2
+0.09897190338708542,Day: Weekend AND Holiday: No AND Weather: Clear,3
+0.09886627702274488,Day: Weekday AND Weather: Rain,2
+0.09784522216745299,Day: Weekday AND Holiday: No AND Weather: Mist,3
+0.09611999154989086,Day: Weekday AND Holiday: No AND Weather: Rain,3
+0.09587353003309626,Congestion: Severe AND Day: Weekday AND Time: Morning Peak,3
+0.09587353003309626,Congestion: Severe AND Time: Morning Peak,2
+0.09506372790648546,Congestion: Moderate AND Day: Weekend,2
+0.09506372790648546,Congestion: Moderate AND Day: Weekend AND Holiday: No,3
+0.09467643123723682,Congestion: Severe AND Holiday: No AND Time: Morning Peak,3
+0.09386662911062602,Congestion: Severe AND Time: Midday,2
+0.09298640940778818,Congestion: Severe AND Holiday: No AND Time: Midday,3
+0.09298640940778818,Congestion: Moderate AND Weather: Clouds,2
+0.08957115696077741,Time: Overnight AND Weather: Clear,2
+0.08826843180057742,Congestion: Low AND Weather: Clear,2
+0.08763467361453418,Congestion: Moderate AND Holiday: No AND Weather: Clouds,3
+0.08717695936905852,Holiday: No AND Time: Overnight AND Weather: Clear,3
+0.08661361875924231,Congestion: Severe AND Day: Weekday AND Time: Midday,3
+0.0865784099711288,Congestion: High AND Day: Weekday AND Time: Midday,3
+0.08580381663263151,Congestion: Moderate AND Weather: Clear,2
+0.08573339905640448,Congestion: Low AND Holiday: No AND Weather: Clear,3
+0.08302232237166397,Congestion: Moderate AND Holiday: No AND Weather: Clear,3
+0.08161397084712345,Congestion: Low AND Day: Weekend,2
+0.08161397084712345,Congestion: Low AND Day: Weekend AND Holiday: No,3
+0.0798887402295613,Time: Overnight AND Weather: Clouds,2
+0.07974790507710725,Congestion: Low AND Weather: Clouds,2
+0.0788324765861559,Day: Weekday AND Time: Midday AND Weather: Clouds,3
+0.07696641081613971,Congestion: High AND Time: Evening Peak,2
+0.07686078445179917,Congestion: Low AND Time: Overnight AND Weather: Clear,3
+0.07671994929934511,Holiday: No AND Time: Overnight AND Weather: Clouds,3
+0.07608619111330188,Time: Evening Peak AND Weather: Clouds,2
+0.07591014717273431,Congestion: Low AND Holiday: No AND Weather: Clouds,3
+0.07524118019857756,Congestion: High AND Weather: Clear,2
+0.07524118019857756,Congestion: High AND Holiday: No AND Time: Evening Peak,3
+0.07376241109781001,Holiday: No AND Time: Evening Peak AND Weather: Clouds,3
+0.07362157594535595,Congestion: High AND Holiday: No AND Weather: Clear,3
+0.07231885078515597,Congestion: Severe AND Weather: Clear,2
+0.0721075980564749,Day: Weekend AND Time: Overnight,2
+0.0721075980564749,Day: Weekend AND Holiday: No AND Time: Overnight,3
+0.0718611365396803,Time: Midday AND Weather: Clear,2
+0.07136821350609113,Congestion: Severe AND Holiday: No AND Weather: Clear,3
+0.07098091683684248,Day: Weekend AND Time: Midday,2
+0.07098091683684248,Day: Weekend AND Holiday: No AND Time: Midday,3
+0.07031194986268573,Holiday: No AND Time: Midday AND Weather: Clear,3
+0.07003027955777762,Weather: Snow,1
+0.06992465319343708,Congestion: Severe AND Day: Weekday AND Weather: Clear,3
+0.0680937962115344,Congestion: Low AND Time: Overnight AND Weather: Clouds,3
+0.06696711499190199,Holiday: No AND Weather: Snow,2
+0.06443208224772903,Congestion: Low AND Day: Weekend AND Time: Overnight,3
+0.0632701922399831,Time: Late Evening AND Weather: Clouds,2
+0.06309414829941554,Time: Late Evening AND Weather: Clear,2
+0.06242518132525878,Congestion: High AND Day: Weekday AND Weather: Clouds,3
+0.061861840715442575,Congestion: High AND Time: Midday AND Weather: Clouds,3
+0.06158017041053447,Holiday: No AND Time: Late Evening AND Weather: Clouds,3
+0.06154496162242096,Holiday: No AND Time: Late Evening AND Weather: Clear,3
+0.06150975283430744,Day: Weekday AND Time: Overnight AND Weather: Clear,3
+0.060066192521653405,Congestion: Severe AND Time: Evening Peak,2
+0.05936201675938314,Congestion: Moderate AND Day: Weekday AND Weather: Clouds,3
+0.0592563903950426,Congestion: Severe AND Holiday: No AND Time: Evening Peak,3
+0.05915076403070206,Time: Morning Peak AND Weather: Clouds,2
+0.058411379480318285,Day: Weekday AND Time: Overnight AND Weather: Clouds,3
+0.05837617069220478,Congestion: Severe AND Day: Weekday AND Time: Evening Peak,3
+0.05830575311597775,Congestion: Low AND Day: Weekday AND Weather: Clear,3
+0.05672135765086966,Holiday: No AND Time: Morning Peak AND Weather: Clouds,3
+0.0562988521935075,Congestion: High AND Day: Weekend AND Time: Midday,3
+0.054996127033307515,Day: Weekday AND Time: Evening Peak AND Weather: Clouds,3
+0.05474966551651292,Congestion: Low AND Day: Weekday AND Weather: Clouds,3
+0.05305964368706429,Congestion: Moderate AND Time: Late Evening AND Weather: Clouds,3
+0.052742764594042674,Day: Weekday AND Weather: Snow,2
+0.05158087458629674,Congestion: Moderate AND Time: Late Evening AND Weather: Clear,3
+0.0514752482219562,Congestion: Moderate AND Day: Weekday AND Weather: Clear,3
+0.04978522639250757,Day: Weekday AND Time: Midday AND Weather: Clear,3
+0.04967960002816703,Day: Weekday AND Holiday: No AND Weather: Snow,3
+0.048975424265896766,Time: Evening Peak AND Weather: Clear,2
+0.04830645729174002,Day: Weekend AND Holiday: No AND Time: Late Evening,3
+0.04830645729174002,Day: Weekend AND Time: Late Evening,2
+0.048130413351172456,Time: Morning Peak AND Weather: Clear,2
+0.04777832547003732,Holiday: No AND Time: Evening Peak AND Weather: Clear,3
+0.04710935849588057,Day: Weekend AND Holiday: No AND Time: Morning Peak,3
+0.04710935849588057,Day: Weekend AND Time: Morning Peak,2
+0.04696852334342652,Day: Weekend AND Holiday: No AND Time: Evening Peak,3
+0.04696852334342652,Day: Weekend AND Time: Evening Peak,2
+0.04693331455531301,Holiday: No AND Time: Morning Peak AND Weather: Clear,3
+0.046827688190972466,Congestion: Low AND Weather: Mist,2
+0.04668685303851841,Time: Overnight AND Weather: Mist,2
+0.04548975424265897,Congestion: High AND Day: Weekend AND Weather: Clouds,3
+0.045454545454545456,Holiday: No AND Time: Overnight AND Weather: Mist,3
+0.04513766636152384,Congestion: Low AND Holiday: No AND Weather: Mist,3
+0.045102457573410325,Day: Weekday AND Time: Late Evening AND Weather: Clouds,3
+0.04471516090416168,Day: Weekday AND Time: Late Evening AND Weather: Clear,3
+0.04411661150623195,Congestion: Severe AND Time: Midday AND Weather: Clouds,3
+0.043905358777550876,Weather: Mist AND Weather: Rain,2
+0.0431659742271671,Day: Weekday AND Time: Morning Peak AND Weather: Clouds,3
+0.04306034786282656,Holiday: No AND Weather: Mist AND Weather: Rain,3
+0.042954721498486025,Congestion: High AND Day: Weekday AND Weather: Clear,3
+0.04207450179564819,Congestion: High AND Day: Weekday AND Time: Evening Peak,3
+0.041405534821491445,Congestion: High AND Time: Midday AND Weather: Clear,3
+0.040877402999788745,Weather: Drizzle,1
+0.040278853601859024,Holiday: No AND Weather: Drizzle,2
+0.03982113935638335,Congestion: Moderate AND Day: Weekend AND Time: Late Evening,3
+0.03939863389902119,Congestion: Low AND Time: Overnight AND Weather: Mist,3
+0.03897612844165904,Day: Weekend AND Weather: Mist,2
+0.03897612844165904,Day: Weekend AND Holiday: No AND Weather: Mist,3
+0.03707485388352933,Congestion: Moderate AND Time: Overnight,2
+0.03630026054503204,Congestion: Moderate AND Holiday: No AND Time: Overnight,3
+0.03534962326596718,Time: Morning Peak AND Weather: Mist,2
+0.03496232659671854,Congestion: Severe AND Time: Morning Peak AND Weather: Clouds,3
+0.03489190902049152,Congestion: High AND Day: Weekend AND Time: Evening Peak,3
+0.03475107386803746,Congestion: High AND Time: Evening Peak AND Weather: Clouds,3
+0.03450461235124287,Day: Weekend AND Holiday: No AND Weather: Rain,3
+0.03450461235124287,Day: Weekend AND Weather: Rain,2
+0.03446940356312936,Holiday: No AND Time: Morning Peak AND Weather: Mist,3
+0.034434194775015844,Congestion: Severe AND Weather: Rain,2
+0.0343285684106753,Congestion: Moderate AND Day: Weekend AND Weather: Clear,3
+0.034187733258221255,Day: Weekday AND Time: Evening Peak AND Weather: Clear,3
+0.034187733258221255,Congestion: Severe AND Holiday: No AND Weather: Rain,3
+0.034187733258221255,Congestion: Moderate AND Weather: Mist,2
+0.03408210689388071,Day: Weekday AND Time: Overnight AND Weather: Mist,3
+0.03362439264840504,Congestion: Moderate AND Day: Weekend AND Weather: Clouds,3
+0.03344834870783748,Congestion: Severe AND Day: Weekday AND Weather: Rain,3
+0.033413139919723965,Congestion: Moderate AND Time: Morning Peak,2
+0.03337793113161045,Congestion: Low AND Weather: Rain,2
+0.03316667840292937,Time: Overnight AND Weather: Rain,2
+0.033131469614815855,Congestion: High AND Weather: Rain,2
+0.032779381733680724,Holiday: No AND Time: Overnight AND Weather: Rain,3
+0.03267375536934019,Congestion: Low AND Holiday: No AND Weather: Rain,3
+0.03260333779311316,Congestion: Severe AND Weather: Mist,2
+0.032462502640659106,Congestion: High AND Holiday: No AND Weather: Rain,3
+0.032462502640659106,Day: Weekday AND Time: Morning Peak AND Weather: Clear,3
+0.032462502640659106,Congestion: Moderate AND Holiday: No AND Weather: Mist,3
+0.03242729385254559,Congestion: Moderate AND Weather: Rain,2
+0.03242729385254559,Congestion: Severe AND Holiday: No AND Weather: Mist,3
+0.032286458700091544,Congestion: High AND Day: Weekend AND Weather: Clear,3
+0.03196957960706993,Congestion: Moderate AND Holiday: No AND Time: Morning Peak,3
+0.03196957960706993,Day: Weekend AND Time: Midday AND Weather: Clouds,3
+0.0318991620308429,Time: Midday AND Weather: Rain,2
+0.03172311809027533,Congestion: Severe AND Day: Weekday AND Weather: Mist,3
+0.03172311809027533,Day: Weekday AND Weather: Mist AND Weather: Rain,3
+0.031511865361594255,Weather: Haze,1
+0.03130061263291317,Congestion: Moderate AND Holiday: No AND Weather: Rain,3
+0.031265403844799665,Holiday: No AND Time: Midday AND Weather: Rain,3
+0.031159777480459123,Weather: Mist AND Weather: Snow,2
+0.031089359904232096,Congestion: Low AND Day: Weekday AND Weather: Mist,3
+0.031089359904232096,Weather: Drizzle AND Weather: Rain,2
+0.030631645658756427,Holiday: No AND Weather: Drizzle AND Weather: Rain,3
+0.03034997535384832,Congestion: Moderate AND Day: Weekend AND Time: Morning Peak,3
+0.030033096260826703,Holiday: No AND Weather: Haze,2
+0.02999788747271319,Day: Weekday AND Weather: Drizzle,2
+0.029962678684599675,Congestion: Low AND Day: Weekend AND Weather: Clear,3
+0.029857052320259137,Holiday: No AND Weather: Mist AND Weather: Snow,3
+0.029716217167805085,Holiday: Yes,1
+0.029716217167805085,Day: Weekday AND Holiday: Yes,2
+0.029469755651010492,Congestion: Severe AND Time: Evening Peak AND Weather: Clouds,3
+0.029399338074783465,Day: Weekday AND Holiday: No AND Weather: Drizzle,3
+0.029399338074783465,Congestion: Moderate AND Day: Weekday AND Time: Overnight,3
+0.02834307443137807,Congestion: Moderate AND Time: Evening Peak,2
+0.028272656855151047,Congestion: Low AND Time: Overnight AND Weather: Rain,3
+0.028061404126469968,Day: Weekend AND Time: Overnight AND Weather: Clear,3
+0.027744525033448347,Congestion: Severe AND Time: Morning Peak AND Weather: Clear,3
+0.02763889866910781,Congestion: Severe AND Time: Midday AND Weather: Clear,3
+0.027603689880994296,Congestion: High AND Weather: Mist,2
+0.026793887754383496,Congestion: High AND Holiday: No AND Weather: Mist,3
+0.026019294415886206,Congestion: Moderate AND Holiday: No AND Time: Evening Peak,3
+0.025808041687205126,Time: Midday AND Weather: Mist,2
+0.025772832899091613,Day: Weekday AND Time: Morning Peak AND Weather: Mist,3
+0.024998239560594323,Congestion: Low AND Day: Weekend AND Weather: Clouds,3
+0.02485740440814027,Holiday: No AND Time: Midday AND Weather: Mist,3
+0.024470107738891626,Time: Evening Peak AND Weather: Rain,2
+0.024470107738891626,Day: Weekday AND Time: Overnight AND Weather: Rain,3
+0.024329272586437575,Congestion: High AND Time: Evening Peak AND Weather: Clear,3
+0.023836349552848392,Day: Weekday AND Time: Midday AND Weather: Rain,3
+0.023765931976621364,Holiday: No AND Time: Evening Peak AND Weather: Rain,3
+0.0235898880360538,Day: Weekday AND Weather: Haze,2
+0.0235898880360538,Day: Weekday AND Weather: Mist AND Weather: Snow,3
+0.02348426167171326,Day: Weekday AND Weather: Drizzle AND Weather: Rain,3
+0.023202591366805154,Congestion: Low AND Day: Weekday AND Weather: Rain,3
+0.02292092106189705,Weather: Drizzle AND Weather: Mist,2
+0.022674459545102457,Holiday: No AND Weather: Drizzle AND Weather: Mist,3
+0.02249841560453489,Time: Late Evening AND Weather: Rain,2
+0.022111118935286247,Day: Weekday AND Holiday: No AND Weather: Haze,3
+0.022075910147172733,Day: Weekend AND Time: Midday AND Weather: Clear,3
+0.021618195901697064,Holiday: No AND Time: Late Evening AND Weather: Rain,3
+0.021512569537356523,Congestion: Low AND Time: Late Evening,2
+0.021477360749243012,Congestion: High AND Time: Morning Peak,2
+0.021477360749243012,Day: Weekend AND Time: Overnight AND Weather: Clouds,3
+0.021336525596788957,Time: Morning Peak AND Weather: Rain,2
+0.021195690444334905,Holiday: No AND Time: Morning Peak AND Weather: Rain,3
+0.02112527286810788,Congestion: Moderate AND Day: Weekday AND Weather: Rain,3
+0.021090064079994367,Day: Weekend AND Time: Evening Peak AND Weather: Clouds,3
+0.021090064079994367,Congestion: High AND Day: Weekday AND Weather: Rain,3
+0.021054855291880854,Congestion: Severe AND Time: Morning Peak AND Weather: Mist,3
+0.020632349834518695,Congestion: High AND Holiday: No AND Time: Morning Peak,3
+0.020632349834518695,Congestion: Low AND Holiday: No AND Time: Late Evening,3
+0.020280261953383564,Congestion: Moderate AND Day: Weekday AND Weather: Mist,3
