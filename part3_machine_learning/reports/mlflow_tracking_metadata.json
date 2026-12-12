@@ -1,0 +1,26 @@
+{
+    "experiment_name": "Smart City Traffic Intelligence - Part 3",
+    "experiment_id": "1",
+    "mlflow_version": "3.18.1",
+    "backend": "SQLite",
+    "database": "part3_machine_learning/mlflow/tracking/mlflow.db",
+    "artifact_storage": "local_filesystem",
+    "tracking_mode": "retrospective_import",
+    "model_retraining_performed": false,
+    "duplicate_run_prevention": "SHA-256 fingerprints",
+    "experiment_runs": 20,
+    "new_runs_created": 0,
+    "existing_runs_reused": 20,
+    "categories": {
+        "Association Rule Mining": 1,
+        "Classification": 6,
+        "Clustering": 7,
+        "Data Preparation": 1,
+        "Deep Learning": 1,
+        "Explainable AI": 1,
+        "Regression": 3
+    },
+    "total_metrics_registered": 273,
+    "total_artifact_references": 76,
+    "validation_status": "PASS"
+}

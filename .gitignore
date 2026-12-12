@@ -287,3 +287,6 @@ Thumbs.db
 
 # Generated machine learning prediction datasets
 part3_machine_learning/reports/*_predictions.csv
+
+# Part 3 - MLflow local experiment tracking
+part3_machine_learning/mlflow/tracking/

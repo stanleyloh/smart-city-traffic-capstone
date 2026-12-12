@@ -1,0 +1,21 @@
+run_name,category,run_id,parameter_count,metric_count,artifact_count,action,status
+Data Preparation,Data Preparation,ec7248391fe243f093ca15083437a4a0,4,4,2,REUSED,FINISHED
+Regression - Dummy Regressor,Regression,29c0168da5154694a4fc7820e24324f3,2,14,2,REUSED,FINISHED
+Regression - Linear Regression,Regression,70615745e6bf44d3b4f807f94fce9e52,2,14,2,REUSED,FINISHED
+Regression - Random Forest,Regression,152a8dd67f5b4013818c97f577444bd6,21,21,9,REUSED,FINISHED
+Classification - congestion - Dummy Classifier,Classification,fc79171a7a844956806b6e1d89f1daf6,4,18,2,REUSED,FINISHED
+Classification - congestion - Logistic Regression,Classification,c35d540cc0ec4b9c9a95613ee9d41e5f,4,18,2,REUSED,FINISHED
+Classification - congestion - Random Forest,Classification,f599ceacc3af4dbf956e52347f1acd7d,24,27,6,REUSED,FINISHED
+Classification - accident_risk - Dummy Classifier,Classification,8043ae9c97f146758c9cb467bc07b9ea,4,28,2,REUSED,FINISHED
+Classification - accident_risk - Logistic Regression,Classification,9f0141b7b6214c88bd70efe503f9a22e,4,28,2,REUSED,FINISHED
+Classification - accident_risk - Random Forest,Classification,b3bfe18bcae54c6db910197879f99ae4,24,42,7,REUSED,FINISHED
+K-Means - K=2,Clustering,2dd378c6b8034592acce5b8f21092cf7,4,4,2,REUSED,FINISHED
+K-Means - K=3,Clustering,481acdfedd244f33be12802642eb2538,8,4,7,REUSED,FINISHED
+K-Means - K=4,Clustering,5f36dceb90314b66964680d85a8971b1,4,4,2,REUSED,FINISHED
+K-Means - K=5,Clustering,4f90103b3cfd47deaa44cf64b9493306,4,4,2,REUSED,FINISHED
+K-Means - K=6,Clustering,9871ae622ecf46a4a5efd5ac7279c531,4,4,2,REUSED,FINISHED
+K-Means - K=7,Clustering,08d1db33a2ef44dd81950f04bfec75cd,4,4,2,REUSED,FINISHED
+K-Means - K=8,Clustering,482b5a11ba81472187a7cf9f0522c1c7,4,4,2,REUSED,FINISHED
+Apriori Association Rules,Association Rule Mining,ec10523cb8104292b6ed0f500a200778,5,2,5,REUSED,FINISHED
+Deep Neural Network,Deep Learning,3c0cfdf22c0043aea4e5635aad5f78d4,16,21,9,REUSED,FINISHED
+SHAP and LIME Explainability,Explainable AI,7744e2e40e434b1199060b5abb2482e4,6,8,7,REUSED,FINISHED
