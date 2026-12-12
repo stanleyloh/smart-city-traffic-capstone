@@ -1,0 +1,14 @@
+validation_check,status,details
+Python source syntax,PASS,29 Python files compiled successfully.
+Source data and analytical features,PASS,"48,204 source records; 40,575 unique hourly observations; 58 analytical columns."
+SQLite-Python reconciliation,PASS,"All 649,200 comparisons accepted."
+Machine learning partitions,PASS,"Chronological split verified: 28,402 / 6,086 / 6,087; 31 finite predictors."
+Analytical visualisations,PASS,5 Part 2 and 27 Part 3 figures verified.
+Analytical report inventory,PASS,33 required reports verified.
+Independent test model inference,PASS,DNN RMSE=367.81; Congestion accuracy=89.09%; Risk-proxy accuracy=98.19%.
+MLflow experiment tracking,PASS,20 unique completed MLflow runs verified.
+Recommendation system,PASS,Feature parity confirmed; 45 scenario candidates and 252 historical replay windows verified.
+FastAPI integration,PASS,18 recorded integration tests passed; 4 fresh API smoke tests passed.
+Monitoring and retained alerts,PASS,31 features monitored; 2 significant drift alerts; 2 monthly alerts; 1 subgroup alerts retained.
+Documentation and reproducibility instructions,PASS,"Technical reports, requirements and README verified."
+Git repository hygiene,PASS,"Virtual environment, model binaries, runtime logs and MLflow database excluded."

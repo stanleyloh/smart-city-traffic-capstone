@@ -4,8 +4,10 @@
 
 ![Part 1](https://img.shields.io/badge/Part%201-Completed-success)
 ![Part 2](https://img.shields.io/badge/Part%202-Completed-success)
-![Part 3](https://img.shields.io/badge/Part%203-Pending-orange)
-![Python](https://img.shields.io/badge/Python-3.15.2-blue)
+![Part 3](https://img.shields.io/badge/Part%203-Completed-success)
+![Part 2 Python](https://img.shields.io/badge/Part%202%20Python-3.15.2-blue)
+![Part 3 Python](https://img.shields.io/badge/Part%203%20Python-3.12.10-blue)
+![Final Validation](https://img.shields.io/badge/Validation-13%2F13%20PASS-success)
 
 **Author:** Stanley Loh
 
@@ -214,8 +216,8 @@ traffic distribution. They are not externally validated
 road-capacity or congestion engineering standards.
 
 Training-specific transformation parameters and statistical
-thresholds will be fitted separately during Part 3 to
-mitigate data leakage.
+thresholds were fitted separately on training data during Part 3
+to mitigate data leakage.
 
 ### 5.4 Automated Visualisations
 
@@ -318,25 +320,70 @@ reproducing the reconciliation results and visualisations.
 
 ## 6. Part 3 - Machine Learning and Artificial Intelligence
 
-**Status: Pending**
+**Status: Completed — final technical validation passed**
 
-Planned capabilities include:
+Part 3 builds on the independently validated data-processing
+foundation established in Parts 1 and 2. A chronological split of
+28,402 training, 6,086 validation and 6,087 independent test
+observations supports model selection and evaluation. All 31
+predictors use training-fitted preprocessing. Congestion thresholds
+are derived from the training-set traffic-volume quartiles.
 
-- Supervised regression and classification
-- Traffic volume prediction
-- Congestion and proxy accident-risk classification
-- Unsupervised clustering
-- Association analysis
-- Deep learning
-- Explainable AI
-- Experiment tracking using MLflow
-- Traffic recommendation system
-- Model deployment simulation
-- Data drift and model monitoring
-- Responsible AI, fairness and sustainability assessment
+### 6.1 Implementation Status
 
-Part 3 will build upon the independently validated data
-processing foundation established in Parts 1 and 2.
+| Milestone | Status |
+|---|---|
+| 1. Isolated ML environment | Completed |
+| 2. Machine learning data preparation | Completed |
+| 3. Regression modelling | Completed |
+| 4. Classification modelling | Completed |
+| 5. Unsupervised learning | Completed |
+| 6. Deep learning | Completed |
+| 7. Explainable AI | Completed |
+| 8. MLflow experiment tracking | Completed |
+| 9. Recommendation system | Completed |
+| 10. FastAPI deployment | Completed |
+| 11. Monitoring and responsible AI | Completed |
+| 12. Final documentation and validation | Completed — 13/13 checks passed |
+
+### 6.2 Key Results
+
+| Evaluation | Result |
+|---|---:|
+| Independent test observations | 6,087 |
+| Selected regression model | Deep Neural Network |
+| DNN test RMSE (vehicles/hour) | 367.81 |
+| DNN test MAE (vehicles/hour) | 224.40 |
+| Random Forest test RMSE (vehicles/hour) | 367.70 |
+| DNN test R-squared | 0.9655 |
+| Congestion classification accuracy | 89.09% |
+| Severe congestion recall | 91.38% |
+| Accident-risk proxy classification accuracy | 98.19% |
+| Elevated risk-proxy recall | 99.20% |
+| Elevated risk-proxy ROC-AUC | 0.9979 |
+| Recommendation replay windows | 252 |
+| Lower mean traffic relative to earliest departure in replay | 41.37% |
+| MLflow experiment runs | 20 |
+| Part 3 analytical figures | 27 |
+| Recorded API integration tests | 18/18 passed |
+| Final cross-stage validation | 13/13 passed |
+
+The DNN was selected using validation-set RMSE. The Random Forest
+achieved almost identical independent test performance. The accident-risk
+classifier predicts a constructed proxy, not actual accident probability.
+The recommendation replay compares mean observed traffic volume for the
+recommended hour with the earliest eligible departure (06:00) across
+252 complete historical test-day windows using realised weather. It does
+not establish journey-time savings or real-world safety benefits.
+
+### 6.3 Project Documentation
+
+- [Responsible AI and monitoring](docs/13_responsible_ai_and_monitoring.md)
+- [Machine learning and AI technical report](docs/14_machine_learning_and_ai_report.md)
+- [Final validation results](docs/15_final_validation.csv)
+- [Final validation summary](docs/15_final_validation.json)
+- [Part 3 analytical figures](part3_machine_learning/figures/)
+- [Machine learning analytical reports](part3_machine_learning/reports/)
 
 ---
 
@@ -372,15 +419,27 @@ smart-city-traffic-capstone/
 |
 |-- part3_machine_learning/
 |   |-- notebooks/
-|   |-- models/
-|   |-- mlflow/
+|   |-- models/                   # Generated locally
+|   |-- mlflow/                   # Local tracking database and artifacts
 |   |-- deployment/
 |   |-- recommendation_system/
 |   |-- monitoring/
+|   |-- figures/
+|   |-- reports/
+|   |-- config.py
+|   |-- data_preparation.py
+|   |-- regression.py
+|   |-- classification.py
+|   |-- unsupervised_learning.py
+|   |-- deep_learning.py
+|   |-- explainability.py
+|   |-- experiment_tracking.py
+|   |-- final_validation.py
 |
 |-- docs/
 |-- .gitignore
 |-- requirements.txt
+|-- requirements_ml.txt
 |-- README.md
 ```
 
@@ -397,9 +456,12 @@ smart-city-traffic-capstone/
 | NumPy | Numerical computation | Implemented |
 | Matplotlib | Data visualisation | Implemented |
 | SciPy | Statistical computing | Available |
-| Scikit-learn | Machine learning | Planned |
-| MLflow | Experiment tracking | Planned |
-| FastAPI | Deployment simulation | Planned |
+| Scikit-learn | Machine learning | Implemented |
+| PyTorch | Deep neural network | Implemented |
+| SHAP and LIME | Global and local explainability | Implemented |
+| MLxtend | Association rule mining | Implemented |
+| MLflow | Experiment tracking | Implemented |
+| FastAPI and Uvicorn | Local deployment simulation | Implemented |
 | Git and GitHub | Version control | Implemented |
 | Visual Studio Code | Development environment | Implemented |
 
@@ -414,12 +476,12 @@ git clone https://github.com/stanleyloh/smart-city-traffic-capstone.git
 cd smart-city-traffic-capstone
 ```
 
-### 9.2 Create a Virtual Environment
+### 9.2 Create a Part 2 Virtual Environment
 
 The Part 2 implementation was validated using Python 3.15.2.
 
 ```powershell
-python -m venv .venv
+py -3.15 -m venv .venv
 ```
 
 Activate the virtual environment on Windows PowerShell:
@@ -503,6 +565,92 @@ Expected results:
 The generated reconciliation report is saved at:
 
 `data/processed/sqlite_python_reconciliation.csv`
+
+### 9.8 Machine Learning Environment
+
+Part 3 uses a separate Python 3.12 environment.
+
+From the repository root in Windows PowerShell, deactivate the Part 2
+virtual environment first if it is active. Then run:
+
+```powershell
+py -3.12 -m venv .venv_ml
+.\.venv_ml\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install "torch==2.15.0+cpu" --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements_ml.txt
+```
+
+The documented environment was validated using Python 3.12.10
+and CPU-based PyTorch.
+
+### 9.9 Reproducing the Workflow
+
+First follow the Part 1 and Part 2 instructions in Sections 4 and 9.1–9.7 to
+prepare the source data and generate:
+
+`data/processed/traffic_features_python.csv`
+
+Activate the Part 3 machine learning environment and execute
+the following modules from the repository root:
+
+```powershell
+python -m part3_machine_learning.data_preparation
+python -m part3_machine_learning.regression
+python -m part3_machine_learning.classification
+python -m part3_machine_learning.unsupervised_learning
+python -m part3_machine_learning.deep_learning
+python -m part3_machine_learning.explainability
+python -m part3_machine_learning.experiment_tracking
+python -m part3_machine_learning.recommendation_system validate
+python -m part3_machine_learning.deployment.api_validation
+python -m part3_machine_learning.monitoring
+python -m part3_machine_learning.final_validation
+```
+
+Generated datasets, trained model binaries, virtual environments,
+runtime logs and the local MLflow database are not distributed
+as part of the Git repository.
+
+They can be regenerated using the source modules and dataset.
+Trained model files and MLflow tracking records are retained locally
+for separate submission packaging.
+
+The recorded final validation verified existing artifacts, independent
+test inference and fresh API smoke tests in the development environment.
+It did not retrain the models or reproduce the entire workflow in a fresh
+environment. Exact numerical performance and execution timings may vary
+with software versions and hardware.
+
+### 9.10 Recommendation System
+
+Example:
+
+```powershell
+python -m part3_machine_learning.recommendation_system recommend --date 2018-07-18 --start-hour 12 --end-hour 20 --weather Rain --temp 18 --rain 4 --clouds 90
+```
+
+### 9.11 MLflow Dashboard
+
+```powershell
+$db = (Resolve-Path .\part3_machine_learning\mlflow\tracking\mlflow.db).Path.Replace('\','/')
+mlflow server --backend-store-uri "sqlite:///$db" --host 127.0.0.1 --port 5000 --no-serve-artifacts
+```
+
+Open http://127.0.0.1:5000 and select the Model training workspace.
+
+### 9.12 FastAPI Deployment
+
+```powershell
+python -m uvicorn part3_machine_learning.deployment.api:app --host 127.0.0.1 --port 8000
+```
+
+Available local endpoints:
+
+- http://127.0.0.1:8000/docs
+- http://127.0.0.1:8000/redoc
+- http://127.0.0.1:8000/health
+- http://127.0.0.1:8000/model-info
 
 ---
 
@@ -628,16 +776,28 @@ analytical reproducibility.
 - Observed statistical associations do not establish causation.
 - Traffic volume alone does not establish road capacity
   or actual congestion severity.
-- Dataset-wide transformations must be refitted on training
-  data before predictive modelling.
+- Dataset-wide descriptive transformations were refitted on
+  training data for predictive modelling.
+- The quoted accident-risk classification metrics measure performance
+  against a rule-derived proxy, not observed accident outcomes.
+- Historical recommendation replay uses realised weather, not live
+  forecasts, and cannot establish actual travel-time savings.
+- Monitoring detected two significant feature-distribution shifts,
+  two monthly performance alerts and one contextual subgroup alert.
+- Weekend severe-congestion recall was 9.84%, substantially lower than
+  the aggregate independent test recall of 91.38%. These findings
+  require investigation before operational deployment.
 
-As no actual accident dataset is provided, a documented
-proxy accident-risk label will be used for classification
-during Part 3.
+No actual accident dataset was sourced. An elevated proxy-risk
+label was assigned when high or severe congestion occurred together
+with adverse weather or low-visibility weather indicators. This
+proxy is intended for educational demonstration and should not be
+interpreted as actual accident probability.
 
-This proxy is intended for educational and methodological
-demonstration and should not be interpreted as a prediction
-of actual accident probabilities.
+The models are not validated for present-day traffic, autonomous
+driving or safety-critical use. See the
+[Responsible AI and Monitoring Report](docs/13_responsible_ai_and_monitoring.md)
+for the monitoring findings, governance and sustainability discussion.
 
 ---
 
@@ -645,8 +805,13 @@ of actual accident probabilities.
 
 - [x] Part 1 - Data Analytics
 - [x] Part 2 - Python Data Analytics
-- [ ] Part 3 - Machine Learning and Artificial Intelligence
-- [ ] Final Integration and Documentation
+- [x] Part 3 - Machine Learning and Artificial Intelligence
+- [x] Final technical integration and validation (13/13 checks passed)
+- [ ] Final submission packaging and delivery
+
+The technical validation confirms the cross-stage project artifacts
+and local inference and API tests. It does not establish completion
+of the submission process or resolution of all monitoring alerts.
 
 ---
 
@@ -655,3 +820,6 @@ of actual accident probabilities.
 This project is developed for educational purposes and is
 not intended for direct operational deployment without
 further validation, governance and human oversight.
+
+
+---

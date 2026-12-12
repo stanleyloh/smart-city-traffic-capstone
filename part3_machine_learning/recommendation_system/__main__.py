@@ -826,6 +826,26 @@ def main():
             ].to_string(index=False)
         )
 
+        best = ranked.iloc[0]
+        departure = pd.Timestamp(best["date_time"])
+
+        print(
+            "\nRecommendation: For the supplied "
+            f"{args.weather} weather scenario on "
+            f"{departure:%Y-%m-%d}, consider departing at "
+            f"{departure:%H:%M}. This hour has the lowest "
+            "combined recommendation score within your selected "
+            "departure window."
+        )
+
+        print(
+            "The model estimates "
+            f"{best['predicted_traffic_volume']:,.0f} vehicles per hour "
+            f"with {best['predicted_congestion']} congestion "
+            f"and {best['predicted_risk_proxy']}. "
+            f"Combined score: {best['recommendation_score']:.2f}."
+        )
+
         print(
             "\nHypothetical scenario based on historical models."
         )
