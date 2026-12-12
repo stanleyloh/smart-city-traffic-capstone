@@ -1,0 +1,56 @@
+{
+    "random_state": 42,
+    "training_observations": 28402,
+    "test_observations": 6087,
+    "feature_count": 31,
+    "shap": {
+        "test_observations_explained": 128,
+        "dnn_background_observations": 64,
+        "tree_shap_diagnostics": {
+            "Random Forest Regression": {
+                "expected_value": 3265.695389409197,
+                "maximum_additivity_error": 5.4569682106375694e-11
+            },
+            "Congestion Classification": {
+                "expected_value": 0.24957150904865855,
+                "maximum_additivity_error": 4.3298697960381105e-15
+            },
+            "Accident-Risk Proxy Classification": {
+                "expected_value": 0.49967549855542265,
+                "maximum_additivity_error": 2.4424906541753444e-15
+            }
+        }
+    },
+    "lime": {
+        "explained_timestamp": "2018-01-19 15:00:00",
+        "synthetic_samples_per_explanation": 3000,
+        "local_explanation_diagnostics": {
+            "Deep Neural Network": {
+                "actual": 5810.0,
+                "predicted": 5762.072265625,
+                "local_surrogate_r_squared": 0.7359198815003594
+            },
+            "Congestion Classification": {
+                "actual": "Severe",
+                "predicted": "Severe",
+                "model_probability": 0.9074052473089431,
+                "local_surrogate_r_squared": 0.4155989924753105
+            },
+            "Accident-Risk Proxy Classification": {
+                "actual": "Lower Proxy Risk",
+                "predicted": "Lower Proxy Risk",
+                "model_probability": 0.991466598369353,
+                "local_surrogate_r_squared": 0.41814670920603936
+            }
+        }
+    },
+    "limitations": [
+        "SHAP values describe model attribution, not causation.",
+        "Gradient-based SHAP uses approximate attributions.",
+        "Correlated features can share or redistribute importance.",
+        "LIME perturbations may violate real-world feature relationships.",
+        "LIME explains a local surrogate, not the complete model.",
+        "Accident risk is a rule-derived proxy, not observed accident probability."
+    ],
+    "validation_status": "PASS"
+}

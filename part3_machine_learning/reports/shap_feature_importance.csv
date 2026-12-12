@@ -1,0 +1,125 @@
+model,explained_output,feature,mean_absolute_shap,mean_signed_shap,rank
+Deep Neural Network,Traffic volume,hour_cos,1478.5201752567957,-2.9632935067936828,1
+Deep Neural Network,Traffic volume,hour_sin,387.1418116280096,-21.054815907993934,2
+Deep Neural Network,Traffic volume,is_weekend,300.7560252054045,-168.30920992287466,3
+Deep Neural Network,Traffic volume,day_of_week,153.0779346707039,-76.24418374990032,4
+Deep Neural Network,Traffic volume,hour,147.10931348135315,18.845895394334658,5
+Deep Neural Network,Traffic volume,day_of_week_cos,124.48265093277104,-19.40939412900743,6
+Deep Neural Network,Traffic volume,temp_celsius,76.49048105109438,17.962150778841647,7
+Deep Neural Network,Traffic volume,month_sin,65.54292245533962,30.67695417889949,8
+Deep Neural Network,Traffic volume,day_of_week_sin,64.49059773208329,-23.73297051421741,9
+Deep Neural Network,Traffic volume,is_holiday,48.337114977208,19.957372989439957,10
+Deep Neural Network,Traffic volume,month_cos,32.40973695157065,5.280612771938464,11
+Deep Neural Network,Traffic volume,month,24.767555425456926,4.338719485263841,12
+Deep Neural Network,Traffic volume,clouds_all,24.589393650350523,4.584545653829676,13
+Deep Neural Network,Traffic volume,low_visibility_weather,17.81246777995116,-1.1663917663214782,14
+Deep Neural Network,Traffic volume,weather_clouds,13.960491336401688,-1.8206021423776377,15
+Deep Neural Network,Traffic volume,weather_clear,12.818132479553284,0.257948250718826,16
+Deep Neural Network,Traffic volume,weather_snow,11.486462148953478,-0.2601597827067508,17
+Deep Neural Network,Traffic volume,weather_mist,10.857330710940289,2.0982065586779868,18
+Deep Neural Network,Traffic volume,weather_rain,10.160440241536758,-0.49247523865959053,19
+Deep Neural Network,Traffic volume,adverse_weather,9.86112044866826,-3.157118534009385,20
+Deep Neural Network,Traffic volume,rain_1h,9.746470440649915,3.5266703234618904,21
+Deep Neural Network,Traffic volume,has_rainfall,3.1257445288543977,1.695831932054375,22
+Deep Neural Network,Traffic volume,weather_haze,2.537231443106066,0.9806777326484735,23
+Deep Neural Network,Traffic volume,weather_thunderstorm,2.056559454748708,-1.2629557771407462,24
+Deep Neural Network,Traffic volume,weather_drizzle,1.86703381188957,-0.2566057133010702,25
+Deep Neural Network,Traffic volume,weather_fog,0.9140882583815255,-0.9140882583815255,26
+Deep Neural Network,Traffic volume,snow_1h,0.0,0.0,27
+Deep Neural Network,Traffic volume,weather_smoke,0.0,0.0,28
+Deep Neural Network,Traffic volume,weather_squall,0.0,0.0,29
+Deep Neural Network,Traffic volume,weather_missing,0.0,0.0,30
+Deep Neural Network,Traffic volume,has_snowfall,0.0,0.0,31
+Random Forest Regression,Traffic volume,hour_cos,1248.9190664925575,-121.52220671301426,1
+Random Forest Regression,Traffic volume,hour,490.5790524518663,80.01648870414344,2
+Random Forest Regression,Traffic volume,hour_sin,233.20494141160154,-17.62444562876684,3
+Random Forest Regression,Traffic volume,day_of_week_sin,154.69182228214515,-55.772327320431096,4
+Random Forest Regression,Traffic volume,is_weekend,153.36171485250972,-45.13090273280761,5
+Random Forest Regression,Traffic volume,day_of_week,131.995853562743,-39.95997955896423,6
+Random Forest Regression,Traffic volume,temp_celsius,52.93268979928302,2.4249829137753633,7
+Random Forest Regression,Traffic volume,day_of_week_cos,52.500542977688404,-15.297498498596484,8
+Random Forest Regression,Traffic volume,is_holiday,39.14575792364898,15.081576919210956,9
+Random Forest Regression,Traffic volume,month_cos,33.31474874539232,7.540688358189279,10
+Random Forest Regression,Traffic volume,month_sin,31.62973890209392,11.695266659267636,11
+Random Forest Regression,Traffic volume,month,16.12508899556761,11.736366496671385,12
+Random Forest Regression,Traffic volume,clouds_all,15.461466604220771,3.0700099510859538,13
+Random Forest Regression,Traffic volume,weather_snow,5.3898577937352945,0.07448853957208781,14
+Random Forest Regression,Traffic volume,adverse_weather,5.344151095224112,-0.6386440028363892,15
+Random Forest Regression,Traffic volume,low_visibility_weather,3.965831130828524,0.14150335820294907,16
+Random Forest Regression,Traffic volume,weather_clouds,3.463509901057453,0.7744865236472707,17
+Random Forest Regression,Traffic volume,weather_mist,2.965738163460012,0.4273913943205552,18
+Random Forest Regression,Traffic volume,weather_rain,2.9135570502595023,-0.21346320329687724,19
+Random Forest Regression,Traffic volume,weather_clear,2.314982175772722,0.17668188910609467,20
+Random Forest Regression,Traffic volume,rain_1h,2.2593820625921195,1.0590895350021832,21
+Random Forest Regression,Traffic volume,weather_thunderstorm,0.8246517409000435,-0.36252827268197746,22
+Random Forest Regression,Traffic volume,has_rainfall,0.6734660580498929,0.298174898719036,23
+Random Forest Regression,Traffic volume,weather_haze,0.33468058096231185,0.11469701205913431,24
+Random Forest Regression,Traffic volume,weather_drizzle,0.32799625700297524,0.08460364655276684,25
+Random Forest Regression,Traffic volume,weather_fog,0.17496875594200564,0.12567533073944093,26
+Random Forest Regression,Traffic volume,weather_missing,0.02872922321439838,0.02872922321439838,27
+Random Forest Regression,Traffic volume,has_snowfall,0.0023336617002700302,0.0023336617002700302,28
+Random Forest Regression,Traffic volume,snow_1h,0.0,0.0,29
+Random Forest Regression,Traffic volume,weather_smoke,0.0,0.0,30
+Random Forest Regression,Traffic volume,weather_squall,0.0,0.0,31
+Congestion Classification,Severe congestion probability,hour_cos,0.14824961146187945,-0.011787136126580272,1
+Congestion Classification,Severe congestion probability,hour,0.06571673485408687,0.011589582446480902,2
+Congestion Classification,Severe congestion probability,is_weekend,0.05072028427893275,-0.01355385665826173,3
+Congestion Classification,Severe congestion probability,day_of_week,0.04566135444978968,-0.012439472364070024,4
+Congestion Classification,Severe congestion probability,hour_sin,0.03637078099368684,-0.004587139540043639,5
+Congestion Classification,Severe congestion probability,day_of_week_sin,0.036189755503791346,-0.011882443922322183,6
+Congestion Classification,Severe congestion probability,day_of_week_cos,0.021547057893079105,-0.006716522570944507,7
+Congestion Classification,Severe congestion probability,temp_celsius,0.01008159062398011,0.0009692417452362841,8
+Congestion Classification,Severe congestion probability,month_cos,0.0074685742724643145,0.0008853174652406817,9
+Congestion Classification,Severe congestion probability,month_sin,0.007086060692018608,0.0014587393464246224,10
+Congestion Classification,Severe congestion probability,month,0.005880570639908975,0.00236722421486031,11
+Congestion Classification,Severe congestion probability,is_holiday,0.0053177245823464656,0.002222429282394773,12
+Congestion Classification,Severe congestion probability,weather_clouds,0.002779323077091234,-0.0011361773781947177,13
+Congestion Classification,Severe congestion probability,clouds_all,0.0027516233977175667,-0.0006411053230629371,14
+Congestion Classification,Severe congestion probability,weather_snow,0.0025499964291943547,0.0004269743036989985,15
+Congestion Classification,Severe congestion probability,adverse_weather,0.001502126171171126,-0.0001234879641235491,16
+Congestion Classification,Severe congestion probability,weather_clear,0.000982052492595305,0.0001241270966459793,17
+Congestion Classification,Severe congestion probability,low_visibility_weather,0.0008099178200485091,-4.273727256076007e-05,18
+Congestion Classification,Severe congestion probability,weather_haze,0.0007154273936082003,-0.00024489088575485525,19
+Congestion Classification,Severe congestion probability,weather_mist,0.0006278717776237764,2.889272145647381e-05,20
+Congestion Classification,Severe congestion probability,rain_1h,0.0005319984705488872,0.0001571558866554011,21
+Congestion Classification,Severe congestion probability,weather_rain,0.00047095954144438647,-3.829810852341164e-05,22
+Congestion Classification,Severe congestion probability,has_rainfall,0.00020000572830296615,9.529209621790156e-05,23
+Congestion Classification,Severe congestion probability,weather_thunderstorm,0.00018976833914997667,-4.818543998904123e-05,24
+Congestion Classification,Severe congestion probability,weather_fog,0.0001729314982721023,0.00012030867585058749,25
+Congestion Classification,Severe congestion probability,weather_drizzle,0.00016532562164283467,4.269481872471985e-05,26
+Congestion Classification,Severe congestion probability,weather_missing,1.8371097099793874e-05,1.8371097099793874e-05,27
+Congestion Classification,Severe congestion probability,has_snowfall,2.2761794305253735e-06,2.1465571613604352e-06,28
+Congestion Classification,Severe congestion probability,snow_1h,8.310248444827859e-07,-2.3242997390509772e-07,29
+Congestion Classification,Severe congestion probability,weather_smoke,0.0,0.0,30
+Congestion Classification,Severe congestion probability,weather_squall,0.0,0.0,31
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,hour_cos,0.13473551844774037,-0.07273847268220948,1
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,adverse_weather,0.11002152498174109,-0.04636158419263798,2
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,weather_clouds,0.07771586473092194,-0.0046316806717183615,3
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,weather_clear,0.06272690532551144,-0.026910348963370873,4
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,hour,0.062298445506912964,-0.03724284591022091,5
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,low_visibility_weather,0.05675889237287033,-0.02711994667012721,6
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,weather_mist,0.02942378774892944,-0.019979404253356675,7
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,clouds_all,0.027770679038187283,-0.018342413752176233,8
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,weather_rain,0.027322654427807815,-0.014876776956690116,9
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,hour_sin,0.014297134135891364,-0.007934113057642467,10
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,weather_haze,0.01145035746962214,-0.006554768457486261,11
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,day_of_week,0.01107371881204245,-0.005919821618807518,12
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,weather_snow,0.010962109234885118,-0.007619437813773675,13
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,is_weekend,0.010902158861454255,-0.006122534444449989,14
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,day_of_week_sin,0.007815291836741829,-0.004693833722610147,15
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,has_rainfall,0.0075168418527965086,-0.006177238799873945,16
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,rain_1h,0.00552668816038467,-0.004633548197418098,17
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,day_of_week_cos,0.0039968601898073336,-0.0022211546399353655,18
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,temp_celsius,0.003466293998854898,-0.0008951617583505693,19
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,weather_drizzle,0.003012305693237065,-0.0018885475392703994,20
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,month_sin,0.0014111480512998505,-0.00022064328561469397,21
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,month_cos,0.0011226293772586254,-0.00018821419456329985,22
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,month,0.0011087423933941853,-0.000306513609658631,23
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,weather_thunderstorm,0.0009952147527459933,3.7690348819218274e-05,24
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,is_holiday,0.0008019344341682175,-2.281328381522916e-05,25
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,weather_fog,0.0006851960748513346,-0.0006851960748513346,26
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,weather_missing,4.2827289926378215e-05,4.2827289926378215e-05,27
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,snow_1h,1.145867406371191e-05,1.145867406371191e-05,28
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,has_snowfall,7.094478904291677e-06,6.79073910539061e-06,29
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,weather_smoke,2.4252436219951085e-06,2.111398008658617e-06,30
+Accident-Risk Proxy Classification,Elevated proxy-risk probability,weather_squall,0.0,0.0,31

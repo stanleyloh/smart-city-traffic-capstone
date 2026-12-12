@@ -1,0 +1,31 @@
+model,date_time,feature,weight,rank
+Deep Neural Network,2018-01-19 15:00:00,hour_cos,-1384.9753097424846,1
+Deep Neural Network,2018-01-19 15:00:00,is_weekend,-324.4196683052735,2
+Deep Neural Network,2018-01-19 15:00:00,hour_sin,-301.9450557249894,3
+Deep Neural Network,2018-01-19 15:00:00,day_of_week_cos,-205.48090831252023,4
+Deep Neural Network,2018-01-19 15:00:00,day_of_week,-196.83755486872823,5
+Deep Neural Network,2018-01-19 15:00:00,is_holiday,-177.6161751918179,6
+Deep Neural Network,2018-01-19 15:00:00,hour,171.23722113942682,7
+Deep Neural Network,2018-01-19 15:00:00,month_cos,-72.90319072573736,8
+Deep Neural Network,2018-01-19 15:00:00,day_of_week_sin,53.35291307278925,9
+Deep Neural Network,2018-01-19 15:00:00,month,-26.212514810066043,10
+Congestion Classification,2018-01-19 15:00:00,hour_cos,-0.13540534253255332,1
+Congestion Classification,2018-01-19 15:00:00,is_weekend,-0.040931088297522414,2
+Congestion Classification,2018-01-19 15:00:00,day_of_week,-0.03311600801611357,3
+Congestion Classification,2018-01-19 15:00:00,day_of_week_sin,0.026508269718866974,4
+Congestion Classification,2018-01-19 15:00:00,day_of_week_cos,-0.02379831556043498,5
+Congestion Classification,2018-01-19 15:00:00,weather_snow,-0.006976383182111725,6
+Congestion Classification,2018-01-19 15:00:00,hour,0.0035749984053231767,7
+Congestion Classification,2018-01-19 15:00:00,month_cos,-0.0033904561712911033,8
+Congestion Classification,2018-01-19 15:00:00,month,-0.0014921149829579825,9
+Congestion Classification,2018-01-19 15:00:00,weather_clouds,0.0012357694239566498,10
+Accident-Risk Proxy Classification,2018-01-19 15:00:00,hour_cos,0.09161206842640206,1
+Accident-Risk Proxy Classification,2018-01-19 15:00:00,adverse_weather,-0.08501338026216482,2
+Accident-Risk Proxy Classification,2018-01-19 15:00:00,weather_clouds,0.07521456217969952,3
+Accident-Risk Proxy Classification,2018-01-19 15:00:00,low_visibility_weather,-0.043057554505323975,4
+Accident-Risk Proxy Classification,2018-01-19 15:00:00,weather_clear,0.03399127797104361,5
+Accident-Risk Proxy Classification,2018-01-19 15:00:00,hour,-0.028042468550490175,6
+Accident-Risk Proxy Classification,2018-01-19 15:00:00,weather_mist,-0.016421394527758103,7
+Accident-Risk Proxy Classification,2018-01-19 15:00:00,hour_sin,0.01235017627659845,8
+Accident-Risk Proxy Classification,2018-01-19 15:00:00,clouds_all,-0.00824735958523757,9
+Accident-Risk Proxy Classification,2018-01-19 15:00:00,month_cos,0.004142976892414025,10
