@@ -1,0 +1,99 @@
+{
+    "monitoring_scope": "historical_and_local_prototype",
+    "training_reference_observations": 28402,
+    "validation_baseline_observations": 6086,
+    "test_observations": 6087,
+    "feature_count": 31,
+    "feature_drift_counts": {
+        "STABLE": 26,
+        "MODERATE": 3,
+        "SIGNIFICANT": 2
+    },
+    "maximum_feature_psi": 1.9141411154912678,
+    "most_shifted_feature": "month",
+    "validation_performance_baseline": {
+        "observations": 6086,
+        "mae": 238.8880615234375,
+        "rmse": 388.64335353894836,
+        "mean_prediction_error": -52.20317143325229,
+        "r_squared": 0.9609110355377197,
+        "congestion_accuracy": 0.8831744988498192,
+        "congestion_macro_f1": 0.8846528853255831,
+        "congestion_classes_present": 4,
+        "severe_congestion_support": 1564,
+        "severe_congestion_recall": 0.8887468030690537,
+        "risk_proxy_accuracy": 0.9868550772264213,
+        "elevated_risk_support": 909,
+        "elevated_risk_recall": 0.9713971397139713,
+        "elevated_risk_f1": 0.9566630552546046
+    },
+    "independent_test_performance": {
+        "observations": 6087,
+        "mae": 224.39707946777344,
+        "rmse": 367.8116875522038,
+        "mean_prediction_error": 35.54141410325027,
+        "r_squared": 0.9654776453971863,
+        "congestion_accuracy": 0.8909150648923936,
+        "congestion_macro_f1": 0.8920667816920386,
+        "congestion_classes_present": 4,
+        "severe_congestion_support": 1566,
+        "severe_congestion_recall": 0.9137931034482759,
+        "risk_proxy_accuracy": 0.981928700509282,
+        "elevated_risk_support": 994,
+        "elevated_risk_recall": 0.9919517102615694,
+        "elevated_risk_f1": 0.94716618635927
+    },
+    "monthly_periods": 9,
+    "monthly_alerts": 2,
+    "contextual_subgroups": 9,
+    "subgroup_alerts": 1,
+    "low_support_subgroups": 0,
+    "api_monitoring": {
+        "log_file_available": true,
+        "valid_events": 22,
+        "malformed_events": 0,
+        "validation_events": 18,
+        "local_service_events": 4,
+        "server_errors": 0,
+        "alert_groups": 0,
+        "scope": "local_service_and_validation_requests"
+    },
+    "sustainability_and_resources": {
+        "inference_device": "CPU",
+        "torch_inference_threads": 4,
+        "models_loaded_once_per_api_process": true,
+        "deployment_artifact_sizes_bytes": {
+            "preprocessor.joblib": 5165,
+            "best_dnn_model.pt": 62447,
+            "best_congestion_model.joblib": 28969673,
+            "best_accident_risk_model.joblib": 5549177
+        },
+        "total_deployment_artifact_bytes": 34586462,
+        "integration_test_median_latency_ms": 132.9275,
+        "electricity_consumption_measured": false,
+        "carbon_emissions_measured": false,
+        "retraining_performed": false
+    },
+    "thresholds": {
+        "psi_moderate": 0.1,
+        "psi_significant": 0.25,
+        "rmse_multiplier": 1.25,
+        "recall_drop": 0.1,
+        "minimum_group_size": 100,
+        "minimum_positive_support": 30,
+        "api_p95_threshold_ms": 500,
+        "minimum_api_requests": 20
+    },
+    "limitations": [
+        "Historical drift analysis is not live production monitoring.",
+        "Seasonal distribution differences may contribute to PSI.",
+        "January 2018 represents a partial test month.",
+        "Subgroup metrics may differ due to class composition.",
+        "Contextual groups are not protected demographic groups.",
+        "Risk classification uses a rule-derived proxy.",
+        "Local API latency is not production load testing.",
+        "Energy use and carbon emissions were not measured.",
+        "Alerts require human investigation, not automatic retraining."
+    ],
+    "validation_status": "PASS"
+}

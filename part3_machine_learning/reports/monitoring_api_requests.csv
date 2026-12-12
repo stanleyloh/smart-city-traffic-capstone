@@ -1,0 +1,10 @@
+environment,endpoint,request_count,successful_requests,client_errors,server_errors,median_latency_ms,p95_latency_ms,successful_inference_p95_ms,sample_size_status,alert_status
+local_service,/predict,1,1,0,0,377.109,377.109,377.109,LOW_SUPPORT,OK
+local_service,/recommend,1,1,0,0,124.013,124.013,124.013,LOW_SUPPORT,OK
+local_service,unmatched,2,2,0,0,21.938499999999998,40.44475,,LOW_SUPPORT,OK
+validation,/,1,1,0,0,4.462,4.462,,LOW_SUPPORT,OK
+validation,/health,1,1,0,0,1.494,1.494,,LOW_SUPPORT,OK
+validation,/model-info,1,1,0,0,2.606,2.606,,LOW_SUPPORT,OK
+validation,/predict,9,2,7,0,0.998,248.9423999999999,321.11379999999997,LOW_SUPPORT,OK
+validation,/recommend,4,2,2,0,58.948,127.13965,128.35255,LOW_SUPPORT,OK
+validation,unmatched,2,1,1,0,16.521500000000003,31.08755,,LOW_SUPPORT,OK
