@@ -1,0 +1,544 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Smart City Traffic Intelligence API",
+        "description": "Machine learning traffic prediction, congestion classification, accident-risk proxy classification and departure recommendations. Historical single-corridor traffic models based on 2012-2018 observations. Weather inputs are supplied scenarios, not live forecasts. The risk proxy is not an actual accident probability. Results do not establish travel safety or journey-time savings.",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/": {
+            "get": {
+                "tags": [
+                    "General"
+                ],
+                "summary": "Root",
+                "operationId": "root__get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/health": {
+            "get": {
+                "tags": [
+                    "General"
+                ],
+                "summary": "Health",
+                "operationId": "health_health_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/model-info": {
+            "get": {
+                "tags": [
+                    "General"
+                ],
+                "summary": "Model Info",
+                "operationId": "model_info_model_info_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/predict": {
+            "post": {
+                "tags": [
+                    "Machine Learning"
+                ],
+                "summary": "Predict",
+                "operationId": "predict_predict_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PredictionRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PredictionResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/recommend": {
+            "post": {
+                "tags": [
+                    "Recommendations"
+                ],
+                "summary": "Recommend",
+                "operationId": "recommend_recommend_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RecommendationRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RecommendationResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "HTTPValidationError": {
+                "properties": {
+                    "detail": {
+                        "items": {
+                            "$ref": "#/components/schemas/ValidationError"
+                        },
+                        "type": "array",
+                        "title": "Detail"
+                    }
+                },
+                "type": "object",
+                "title": "HTTPValidationError"
+            },
+            "PredictionRequest": {
+                "properties": {
+                    "travel_date": {
+                        "type": "string",
+                        "format": "date",
+                        "title": "Travel Date",
+                        "examples": [
+                            "2018-07-18"
+                        ]
+                    },
+                    "weather": {
+                        "type": "string",
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "title": "Weather",
+                        "description": "Weather conditions separated by commas.",
+                        "default": "Clear",
+                        "examples": [
+                            "Clear",
+                            "Rain, Mist"
+                        ]
+                    },
+                    "temp_celsius": {
+                        "type": "number",
+                        "maximum": 60.0,
+                        "minimum": -60.0,
+                        "title": "Temp Celsius",
+                        "default": 20.0
+                    },
+                    "rain_1h": {
+                        "type": "number",
+                        "maximum": 200.0,
+                        "minimum": 0.0,
+                        "title": "Rain 1H",
+                        "default": 0.0
+                    },
+                    "snow_1h": {
+                        "type": "number",
+                        "maximum": 200.0,
+                        "minimum": 0.0,
+                        "title": "Snow 1H",
+                        "default": 0.0
+                    },
+                    "clouds_all": {
+                        "type": "number",
+                        "maximum": 100.0,
+                        "minimum": 0.0,
+                        "title": "Clouds All",
+                        "default": 0.0
+                    },
+                    "is_holiday": {
+                        "type": "boolean",
+                        "title": "Is Holiday",
+                        "description": "User-specified holiday scenario indicator.",
+                        "default": false
+                    },
+                    "hour": {
+                        "type": "integer",
+                        "maximum": 23.0,
+                        "minimum": 0.0,
+                        "title": "Hour",
+                        "examples": [
+                            16
+                        ]
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "travel_date",
+                    "hour"
+                ],
+                "title": "PredictionRequest"
+            },
+            "PredictionResponse": {
+                "properties": {
+                    "prediction": {
+                        "$ref": "#/components/schemas/PredictionResult"
+                    },
+                    "model_context": {
+                        "type": "string",
+                        "title": "Model Context"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "prediction",
+                    "model_context"
+                ],
+                "title": "PredictionResponse"
+            },
+            "PredictionResult": {
+                "properties": {
+                    "date_time": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Date Time"
+                    },
+                    "predicted_traffic_volume": {
+                        "type": "number",
+                        "title": "Predicted Traffic Volume"
+                    },
+                    "predicted_congestion": {
+                        "type": "string",
+                        "title": "Predicted Congestion"
+                    },
+                    "congestion_class_probability": {
+                        "type": "number",
+                        "title": "Congestion Class Probability"
+                    },
+                    "severe_congestion_probability": {
+                        "type": "number",
+                        "title": "Severe Congestion Probability"
+                    },
+                    "predicted_risk_proxy": {
+                        "type": "string",
+                        "title": "Predicted Risk Proxy"
+                    },
+                    "risk_proxy_class_probability": {
+                        "type": "number",
+                        "title": "Risk Proxy Class Probability"
+                    },
+                    "elevated_risk_proxy_probability": {
+                        "type": "number",
+                        "title": "Elevated Risk Proxy Probability"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "date_time",
+                    "predicted_traffic_volume",
+                    "predicted_congestion",
+                    "congestion_class_probability",
+                    "severe_congestion_probability",
+                    "predicted_risk_proxy",
+                    "risk_proxy_class_probability",
+                    "elevated_risk_proxy_probability"
+                ],
+                "title": "PredictionResult"
+            },
+            "RankedPrediction": {
+                "properties": {
+                    "date_time": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Date Time"
+                    },
+                    "predicted_traffic_volume": {
+                        "type": "number",
+                        "title": "Predicted Traffic Volume"
+                    },
+                    "predicted_congestion": {
+                        "type": "string",
+                        "title": "Predicted Congestion"
+                    },
+                    "congestion_class_probability": {
+                        "type": "number",
+                        "title": "Congestion Class Probability"
+                    },
+                    "severe_congestion_probability": {
+                        "type": "number",
+                        "title": "Severe Congestion Probability"
+                    },
+                    "predicted_risk_proxy": {
+                        "type": "string",
+                        "title": "Predicted Risk Proxy"
+                    },
+                    "risk_proxy_class_probability": {
+                        "type": "number",
+                        "title": "Risk Proxy Class Probability"
+                    },
+                    "elevated_risk_proxy_probability": {
+                        "type": "number",
+                        "title": "Elevated Risk Proxy Probability"
+                    },
+                    "rank": {
+                        "type": "integer",
+                        "title": "Rank"
+                    },
+                    "traffic_pressure": {
+                        "type": "number",
+                        "title": "Traffic Pressure"
+                    },
+                    "recommendation_score": {
+                        "type": "number",
+                        "title": "Recommendation Score"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "date_time",
+                    "predicted_traffic_volume",
+                    "predicted_congestion",
+                    "congestion_class_probability",
+                    "severe_congestion_probability",
+                    "predicted_risk_proxy",
+                    "risk_proxy_class_probability",
+                    "elevated_risk_proxy_probability",
+                    "rank",
+                    "traffic_pressure",
+                    "recommendation_score"
+                ],
+                "title": "RankedPrediction"
+            },
+            "RecommendationRequest": {
+                "properties": {
+                    "travel_date": {
+                        "type": "string",
+                        "format": "date",
+                        "title": "Travel Date",
+                        "examples": [
+                            "2018-07-18"
+                        ]
+                    },
+                    "weather": {
+                        "type": "string",
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "title": "Weather",
+                        "description": "Weather conditions separated by commas.",
+                        "default": "Clear",
+                        "examples": [
+                            "Clear",
+                            "Rain, Mist"
+                        ]
+                    },
+                    "temp_celsius": {
+                        "type": "number",
+                        "maximum": 60.0,
+                        "minimum": -60.0,
+                        "title": "Temp Celsius",
+                        "default": 20.0
+                    },
+                    "rain_1h": {
+                        "type": "number",
+                        "maximum": 200.0,
+                        "minimum": 0.0,
+                        "title": "Rain 1H",
+                        "default": 0.0
+                    },
+                    "snow_1h": {
+                        "type": "number",
+                        "maximum": 200.0,
+                        "minimum": 0.0,
+                        "title": "Snow 1H",
+                        "default": 0.0
+                    },
+                    "clouds_all": {
+                        "type": "number",
+                        "maximum": 100.0,
+                        "minimum": 0.0,
+                        "title": "Clouds All",
+                        "default": 0.0
+                    },
+                    "is_holiday": {
+                        "type": "boolean",
+                        "title": "Is Holiday",
+                        "description": "User-specified holiday scenario indicator.",
+                        "default": false
+                    },
+                    "start_hour": {
+                        "type": "integer",
+                        "maximum": 23.0,
+                        "minimum": 0.0,
+                        "title": "Start Hour",
+                        "examples": [
+                            6
+                        ]
+                    },
+                    "end_hour": {
+                        "type": "integer",
+                        "maximum": 23.0,
+                        "minimum": 0.0,
+                        "title": "End Hour",
+                        "examples": [
+                            20
+                        ]
+                    },
+                    "top_n": {
+                        "type": "integer",
+                        "maximum": 24.0,
+                        "minimum": 1.0,
+                        "title": "Top N",
+                        "default": 5
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "travel_date",
+                    "start_hour",
+                    "end_hour"
+                ],
+                "title": "RecommendationRequest"
+            },
+            "RecommendationResponse": {
+                "properties": {
+                    "candidate_count": {
+                        "type": "integer",
+                        "title": "Candidate Count"
+                    },
+                    "returned_count": {
+                        "type": "integer",
+                        "title": "Returned Count"
+                    },
+                    "best_departure": {
+                        "$ref": "#/components/schemas/RankedPrediction"
+                    },
+                    "recommendations": {
+                        "items": {
+                            "$ref": "#/components/schemas/RankedPrediction"
+                        },
+                        "type": "array",
+                        "title": "Recommendations"
+                    },
+                    "ranking_weights": {
+                        "additionalProperties": {
+                            "type": "number"
+                        },
+                        "type": "object",
+                        "title": "Ranking Weights"
+                    },
+                    "model_context": {
+                        "type": "string",
+                        "title": "Model Context"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "candidate_count",
+                    "returned_count",
+                    "best_departure",
+                    "recommendations",
+                    "ranking_weights",
+                    "model_context"
+                ],
+                "title": "RecommendationResponse"
+            },
+            "ValidationError": {
+                "properties": {
+                    "loc": {
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "integer"
+                                }
+                            ]
+                        },
+                        "type": "array",
+                        "title": "Location"
+                    },
+                    "msg": {
+                        "type": "string",
+                        "title": "Message"
+                    },
+                    "type": {
+                        "type": "string",
+                        "title": "Error Type"
+                    },
+                    "input": {
+                        "title": "Input"
+                    },
+                    "ctx": {
+                        "type": "object",
+                        "title": "Context"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "loc",
+                    "msg",
+                    "type"
+                ],
+                "title": "ValidationError"
+            }
+        }
+    }
+}

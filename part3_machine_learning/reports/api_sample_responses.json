@@ -1,0 +1,215 @@
+{
+    "overview": {
+        "application": "Smart City Traffic Intelligence API",
+        "version": "1.0.0",
+        "documentation": "/docs",
+        "health": "/health",
+        "model_information": "/model-info",
+        "model_context": "Historical single-corridor traffic models based on 2012-2018 observations. Weather inputs are supplied scenarios, not live forecasts. The risk proxy is not an actual accident probability. Results do not establish travel safety or journey-time savings."
+    },
+    "health": {
+        "status": "healthy",
+        "version": "1.0.0",
+        "models_loaded": 3,
+        "preprocessor_loaded": true
+    },
+    "model_info": {
+        "api_version": "1.0.0",
+        "feature_count": 31,
+        "features": [
+            "hour",
+            "day_of_week",
+            "month",
+            "is_weekend",
+            "is_holiday",
+            "hour_sin",
+            "hour_cos",
+            "day_of_week_sin",
+            "day_of_week_cos",
+            "month_sin",
+            "month_cos",
+            "temp_celsius",
+            "rain_1h",
+            "snow_1h",
+            "clouds_all",
+            "weather_clear",
+            "weather_clouds",
+            "weather_rain",
+            "weather_drizzle",
+            "weather_mist",
+            "weather_fog",
+            "weather_haze",
+            "weather_smoke",
+            "weather_snow",
+            "weather_thunderstorm",
+            "weather_squall",
+            "weather_missing",
+            "has_rainfall",
+            "has_snowfall",
+            "adverse_weather",
+            "low_visibility_weather"
+        ],
+        "models": {
+            "traffic_volume": "Deep Neural Network - PyTorch",
+            "congestion": "Random Forest Classifier",
+            "accident_risk_proxy": "Random Forest Classifier"
+        },
+        "training_period": {
+            "start": "2012-10-02",
+            "end": "2017-05-10"
+        },
+        "independent_test_period": {
+            "start": "2018-01-19",
+            "end": "2018-09-30"
+        },
+        "supported_weather_conditions": [
+            "Clear",
+            "Clouds",
+            "Rain",
+            "Drizzle",
+            "Mist",
+            "Fog",
+            "Haze",
+            "Smoke",
+            "Snow",
+            "Thunderstorm",
+            "Squall"
+        ],
+        "recommendation_weights": {
+            "traffic": 0.6,
+            "congestion": 0.25,
+            "risk_proxy": 0.15
+        },
+        "training_volume_reference": 4943.0,
+        "weather_source": "user_supplied_scenario",
+        "model_context": "Historical single-corridor traffic models based on 2012-2018 observations. Weather inputs are supplied scenarios, not live forecasts. The risk proxy is not an actual accident probability. Results do not establish travel safety or journey-time savings."
+    },
+    "prediction": {
+        "prediction": {
+            "date_time": "2018-07-18T16:00:00",
+            "predicted_traffic_volume": 6346.19873046875,
+            "predicted_congestion": "Severe",
+            "congestion_class_probability": 0.9433844864637254,
+            "severe_congestion_probability": 0.9433844864637254,
+            "predicted_risk_proxy": "Lower Proxy Risk",
+            "risk_proxy_class_probability": 0.9974169530355098,
+            "elevated_risk_proxy_probability": 0.0025830469644902636
+        },
+        "model_context": "Historical single-corridor traffic models based on 2012-2018 observations. Weather inputs are supplied scenarios, not live forecasts. The risk proxy is not an actual accident probability. Results do not establish travel safety or journey-time savings."
+    },
+    "recommendation": {
+        "candidate_count": 5,
+        "returned_count": 3,
+        "best_departure": {
+            "date_time": "2018-07-18T10:00:00",
+            "predicted_traffic_volume": 4684.978515625,
+            "predicted_congestion": "High",
+            "congestion_class_probability": 0.7741695224458711,
+            "severe_congestion_probability": 0.21845371140277461,
+            "predicted_risk_proxy": "Lower Proxy Risk",
+            "risk_proxy_class_probability": 0.9974169530355098,
+            "elevated_risk_proxy_probability": 0.0025830469644902636,
+            "rank": 1,
+            "traffic_pressure": 0.48660042881965637,
+            "recommendation_score": 34.696115410809
+        },
+        "recommendations": [
+            {
+                "date_time": "2018-07-18T10:00:00",
+                "predicted_traffic_volume": 4684.978515625,
+                "predicted_congestion": "High",
+                "congestion_class_probability": 0.7741695224458711,
+                "severe_congestion_probability": 0.21845371140277461,
+                "predicted_risk_proxy": "Lower Proxy Risk",
+                "risk_proxy_class_probability": 0.9974169530355098,
+                "elevated_risk_proxy_probability": 0.0025830469644902636,
+                "rank": 1,
+                "traffic_pressure": 0.48660042881965637,
+                "recommendation_score": 34.696115410809
+            },
+            {
+                "date_time": "2018-07-18T09:00:00",
+                "predicted_traffic_volume": 5021.38671875,
+                "predicted_congestion": "Severe",
+                "congestion_class_probability": 0.503251572758579,
+                "severe_congestion_probability": 0.503251572758579,
+                "predicted_risk_proxy": "Lower Proxy Risk",
+                "risk_proxy_class_probability": 0.9974169530355098,
+                "elevated_risk_proxy_probability": 0.0025830469644902636,
+                "rank": 2,
+                "traffic_pressure": 0.5039333701133728,
+                "recommendation_score": 42.85603782628064
+            },
+            {
+                "date_time": "2018-07-18T08:00:00",
+                "predicted_traffic_volume": 5725.52587890625,
+                "predicted_congestion": "Severe",
+                "congestion_class_probability": 0.9405453882648682,
+                "severe_congestion_probability": 0.9405453882648682,
+                "predicted_risk_proxy": "Lower Proxy Risk",
+                "risk_proxy_class_probability": 0.9974169530355098,
+                "elevated_risk_proxy_probability": 0.0025830469644902636,
+                "rank": 3,
+                "traffic_pressure": 0.5366745591163635,
+                "recommendation_score": 55.75285395807088
+            }
+        ],
+        "ranking_weights": {
+            "traffic": 0.6,
+            "congestion": 0.25,
+            "risk_proxy": 0.15
+        },
+        "model_context": "Historical single-corridor traffic models based on 2012-2018 observations. Weather inputs are supplied scenarios, not live forecasts. The risk proxy is not an actual accident probability. Results do not establish travel safety or journey-time savings."
+    },
+    "multiple_weather_prediction": {
+        "prediction": {
+            "date_time": "2018-07-18T16:00:00",
+            "predicted_traffic_volume": 6060.4541015625,
+            "predicted_congestion": "Severe",
+            "congestion_class_probability": 0.8940128401266899,
+            "severe_congestion_probability": 0.8940128401266899,
+            "predicted_risk_proxy": "Elevated Proxy Risk",
+            "risk_proxy_class_probability": 0.9898442044099154,
+            "elevated_risk_proxy_probability": 0.9898442044099154
+        },
+        "model_context": "Historical single-corridor traffic models based on 2012-2018 observations. Weather inputs are supplied scenarios, not live forecasts. The risk proxy is not an actual accident probability. Results do not establish travel safety or journey-time savings."
+    },
+    "single_candidate": {
+        "candidate_count": 1,
+        "returned_count": 1,
+        "best_departure": {
+            "date_time": "2018-07-18T10:00:00",
+            "predicted_traffic_volume": 4684.978515625,
+            "predicted_congestion": "High",
+            "congestion_class_probability": 0.7741695224458711,
+            "severe_congestion_probability": 0.21845371140277464,
+            "predicted_risk_proxy": "Lower Proxy Risk",
+            "risk_proxy_class_probability": 0.9974169530355098,
+            "elevated_risk_proxy_probability": 0.0025830469644902636,
+            "rank": 1,
+            "traffic_pressure": 0.48660042881965637,
+            "recommendation_score": 34.696115410809
+        },
+        "recommendations": [
+            {
+                "date_time": "2018-07-18T10:00:00",
+                "predicted_traffic_volume": 4684.978515625,
+                "predicted_congestion": "High",
+                "congestion_class_probability": 0.7741695224458711,
+                "severe_congestion_probability": 0.21845371140277464,
+                "predicted_risk_proxy": "Lower Proxy Risk",
+                "risk_proxy_class_probability": 0.9974169530355098,
+                "elevated_risk_proxy_probability": 0.0025830469644902636,
+                "rank": 1,
+                "traffic_pressure": 0.48660042881965637,
+                "recommendation_score": 34.696115410809
+            }
+        ],
+        "ranking_weights": {
+            "traffic": 0.6,
+            "congestion": 0.25,
+            "risk_proxy": 0.15
+        },
+        "model_context": "Historical single-corridor traffic models based on 2012-2018 observations. Weather inputs are supplied scenarios, not live forecasts. The risk proxy is not an actual accident probability. Results do not establish travel safety or journey-time savings."
+    }
+}

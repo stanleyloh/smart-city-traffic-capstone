@@ -290,3 +290,9 @@ part3_machine_learning/reports/*_predictions.csv
 
 # Part 3 - MLflow local experiment tracking
 part3_machine_learning/mlflow/tracking/
+
+# Part 3 - Local API request logs
+part3_machine_learning/logs/api_requests.jsonl
+
+# Part 3 - Generated runtime logs
+part3_machine_learning/logs/

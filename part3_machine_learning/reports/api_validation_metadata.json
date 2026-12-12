@@ -1,0 +1,14 @@
+{
+    "api_version": "1.0.0",
+    "deployment_framework": "FastAPI",
+    "deployment_scope": "local_prototype",
+    "test_method": "in_process_TestClient",
+    "total_tests": 18,
+    "passed_tests": 18,
+    "failed_tests": 0,
+    "prediction_latency_median_ms": 132.9275,
+    "prediction_latency_maximum_ms": 340.218,
+    "latency_limitation": "In-process integration test latency; not production network latency or load testing.",
+    "model_retraining_performed": false,
+    "validation_status": "PASS"
+}
