@@ -1,0 +1,41 @@
+{
+    "recommendation_type": "departure_time_ranking",
+    "traffic_volume_model": "Deep Neural Network",
+    "congestion_model": "Random Forest",
+    "accident_risk_proxy_model": "Random Forest",
+    "training_volume_reference": 4943.0,
+    "ranking_weights": {
+        "traffic": 0.6,
+        "congestion": 0.25,
+        "risk_proxy": 0.15
+    },
+    "feature_parity": {
+        "observations_compared": 64,
+        "feature_count": 31,
+        "maximum_absolute_difference": 0.0,
+        "status": "PASS"
+    },
+    "scenario_count": 3,
+    "scenario_candidates": 45,
+    "historical_replay": {
+        "complete_test_day_windows": 252,
+        "candidate_window": "06:00-20:00",
+        "average_actual_earliest_volume": 4173.059523809524,
+        "average_actual_recommended_volume": 2446.5873015873017,
+        "average_actual_oracle_minimum": 2422.503968253968,
+        "average_difference_vs_earliest_pct": 41.371857084035824,
+        "share_with_lower_actual_volume": 0.6984126984126984,
+        "average_regret_vs_oracle": 24.083333333333332
+    },
+    "limitations": [
+        "Dataset represents one highway corridor.",
+        "No geographical route optimisation is performed.",
+        "Weather inputs are hypothetical scenarios.",
+        "Historical replay uses realised weather.",
+        "Ranking weights are manually specified.",
+        "Risk proxy is not observed accident probability.",
+        "Traffic volume is not a direct measure of travel time.",
+        "Recommendations are not validated for present-day traffic."
+    ],
+    "validation_status": "PASS"
+}
